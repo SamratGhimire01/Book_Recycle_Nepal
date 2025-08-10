@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Checkout | BookRecycle Nepal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .nav-link.active { color: #059669; font-weight: 600; border-bottom: 2px solid #059669; }
+        .dark .nav-link.active { color: #34D399; border-bottom-color: #34D399; }
+        .payment-option { border: 2px solid #e5e7eb; transition: all 0.2s; }
+        .dark .payment-option { border-color: #4b5563; }
+        .payment-option.selected, .payment-option:hover { border-color: #10B981; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+
+    <!-- UNIVERSAL NAVIGATION BAR -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-book-open text-2xl text-emerald-800 dark:text-emerald-400"></i>
+                <a href="index.html" class="text-xl font-bold text-emerald-800 dark:text-white">BookRecycle Nepal</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Home</a>
+                <a href="home.html" id="nav-dashboard-link" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition" style="display: none;">Dashboard</a>
+                <a href="Listing_page.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Listed Books</a>
+                <a href="sell_book.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Sell Book</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-3">
+                <button id="darkModeToggle" class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i class="fas fa-moon"></i></button>
+                <a href="cart.html" class="relative p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+                </a>
+                <div class="relative group">
+                    <button class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none"><i class="fas fa-user"></i></button>
+                    <div id="profile-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform scale-95 group-hover:scale-100 border border-gray-200 dark:border-gray-700"></div>
+                </div>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 dark:text-gray-300"><i class="fas fa-bars text-2xl"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700"></div>
+    </nav>
+
+    <!-- Main Content: Checkout -->
+    <main class="container mx-auto px-4 py-12">
+        <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-8 text-center md:text-left">Secure Checkout</h1>
+        
+        <div id="checkout-container" class="lg:flex lg:gap-8">
+            <!-- Left Side: Shipping & Payment -->
+            <div class="lg:w-2/3">
+                <form id="checkout-form">
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-semibold mb-4" style="color: rgb(0, 145, 0);">Shipping Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Full Name</label>
+                                <input type="text" id="fullName" required class="mt-1 block w-full rounded-md dark:bg-gray-700 border-gray-300 dark:border-gray-600 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone Number</label>
+                                <input type="tel" id="phone" required class="mt-1 block w-full rounded-md dark:bg-gray-700 border-gray-300 dark:border-gray-600 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="address" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Street Address</label>
+                                <input type="text" id="address" required class="mt-1 block w-full rounded-md dark:bg-gray-700 border-gray-300 dark:border-gray-600 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label for="city" class="block text-sm font-medium text-gray-700 dark:text-gray-300">City</label>
+                                <input type="text" id="city" required class="mt-1 block w-full rounded-md dark:bg-gray-700 border-gray-300 dark:border-gray-600 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label for="area" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Area / Tole (Optional)</label>
+                                <input type="text" id="area" class="mt-1 block w-full rounded-md dark:bg-gray-700 border-gray-300 dark:border-gray-600 shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md mt-8">
+                        <h2 class="text-xl font-semibold mb-4" style="color: #05960c;">Payment Method</h2>
+                        <div class="space-y-4">
+                            <div class="payment-option p-4 rounded-lg cursor-pointer flex items-center justify-between" data-payment="khalti">
+                                <span class="font-medium" style="color: white;">Khalti</span>
+                                <img src="https://khaltibyime.khalti.com/wp-content/uploads/2025/07/cropped-Logo-for-Blog-1024x522.png" alt="Khalti" class="h-8">
+                            </div>
+                            <div class="payment-option p-4 rounded-lg cursor-pointer flex items-center justify-between" data-payment="esewa">
+                                <span class="font-medium" style="color: white;">eSewa</span>
+                                <img src="https://media.licdn.com/dms/image/sync/v2/D4D27AQG8vY0HJvndiA/articleshare-shrink_800/articleshare-shrink_800/0/1734856652596?e=2147483647&v=beta&t=Bv2nRIjUfQqm01SIrVrfe4kBIeZLA-FAAf4RgwbKpMg" alt="eSewa" class="h-8">
+                            </div>
+                            <div class="payment-option selected p-4 rounded-lg cursor-pointer flex items-center justify-between" data-payment="cod">
+                                <span class="font-medium" style="color: white;">Cash on Delivery</span>
+                                <i class="fas fa-money-bill-wave text-2xl text-emerald-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Side: Order Summary -->
+            <div id="order-summary" class="lg:w-1/3 mt-8 lg:mt-0">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md sticky top-28">
+                    <h2 class="text-xl font-semibold border-b dark:border-gray-700 pb-3 mb-4" style="color: white;">Your Order</h2>
+                    <div id="summary-items" class="space-y-4 max-h-64 overflow-y-auto pr-2"></div>
+                    <div class="border-t dark:border-gray-700 pt-4 mt-4 space-y-2">
+                        <div class="flex justify-between text-gray-600 dark:text-gray-300"><span>Subtotal</span><span id="summary-subtotal">Rs. 0</span></div>
+                        <div class="flex justify-between text-gray-600 dark:text-gray-300"><span>Delivery</span><span id="summary-delivery">Rs. 50</span></div>
+                        <div class="flex justify-between font-bold text-lg dark:text-white"><span>Total</span><span id="summary-total">Rs. 50</span></div>
+                    </div>
+                    <button type="submit" form="checkout-form" class="w-full mt-6 py-3 px-4 font-bold rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 transition disabled:bg-gray-400">Place Order</button>
+                </div>
+            </div>
+            
+            <div id="empty-cart-redirect" class="hidden w-full bg-white dark:bg-gray-800 p-8 rounded-lg text-center shadow-md">
+                <h2 class="text-xl font-semibold dark:text-white">Your cart is empty!</h2>
+                <p class="text-gray-500 dark:text-gray-400 mt-2">You need to add items to your cart before you can check out.</p>
+                <a href="index.html" class="mt-6 inline-block px-6 py-3 bg-amber-400 hover:bg-amber-500 text-emerald-900 font-bold rounded-lg transition">Continue Shopping</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Universal Script with Page-Specific Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupUniversalNavbar();
+            initializeUniversalEventListeners();
+            initializeCheckoutPage();
+        });
+
+        // --- UNIVERSAL NAVIGATION BAR LOGIC ---
+        function setupUniversalNavbar() {
+            function isUserLoggedIn() { return localStorage.getItem('isLoggedIn') === 'true'; }
+            const loggedIn = isUserLoggedIn();
+            const desktopDashboard = document.getElementById('nav-dashboard-link');
+            const profileDropdown = document.getElementById('profile-dropdown');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            let navLinksHTML, authLinksHTML;
+
+            if (loggedIn) {
+                desktopDashboard.style.display = 'block';
+                profileDropdown.innerHTML = `<a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">My Profile</a><a href="#" onclick="logout()" class="block px-4 py-2 text-sm text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700">Logout</a>`;
+                navLinksHTML = `<a href="index.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Home</a><a href="home.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Dashboard</a><a href="Listing_page.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Listed Books</a><a href="sell_book.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Sell Book</a>`;
+                authLinksHTML = `<div class="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><a href="profile.html" class="block py-2 text-gray-600 dark:text-gray-300">My Profile</a><a href="#" onclick="logout()" class="block py-2 text-red-500">Logout</a></div>`;
+            } else {
+                desktopDashboard.style.display = 'none';
+                profileDropdown.innerHTML = `<a href="login.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Login</a><a href="register.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Register</a>`;
+                navLinksHTML = `<a href="index.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Home</a><a href="Listing_page.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Listed Books</a><a href="sell_book.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Sell Book</a>`;
+                authLinksHTML = `<div class="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><a href="login.html" class="block py-2 text-gray-600 dark:text-gray-300">Login</a><a href="register.html" class="block py-2 text-gray-600 dark:text-gray-300">Register</a></div>`;
+            }
+
+            if(mobileMenu) mobileMenu.innerHTML = `<div class="px-4 py-3 space-y-2">${navLinksHTML}${authLinksHTML}</div>`;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) { link.classList.add('active'); }
+            });
+            updateCartCounter();
+        }
+
+        function initializeUniversalEventListeners() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenuButton) mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) {
+                if (localStorage.getItem('darkMode') === 'enabled') document.documentElement.classList.add('dark');
+                darkModeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'enabled' : 'disabled');
+                });
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('bookCart');
+            window.location.href = 'login.html';
+        }
+
+        function getCart() { return JSON.parse(localStorage.getItem('bookCart')) || []; }
+        function updateCartCounter() {
+            const counter = document.getElementById('cart-counter');
+            if (counter) {
+                const cart = getCart();
+                counter.textContent = cart.length;
+                counter.style.display = cart.length > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // --- DATA SOURCE (Must be identical to other pages) ---
+        const books = [
+            { id: 1, title: "Concepts of Physics (Vol. 1 & 2)", author: "H.C. Verma", price: 350, images: ["https://5.imimg.com/data5/ANDROID/Default/2021/5/TB/KF/FI/64081808/1621056740586-jpg-1000x1000.jpg"] },
+            { id: 2, title: "A Textbook of Mathematics Grade 12", author: "Dr. R.S. Aggarwal", price: 450, images: ["https://m.media-amazon.com/images/I/71AKOip5I4L._SY425_.jpg"] },
+            { id: 3, title: "Business Studies Grade 11", author: "NEB Curriculum", price: 190, images: ["https://cdn03.hamrobazaar.com/User/Posts/2023/07/30/88bec570-4bfc-b352-cdad-f45316aa2f26.webp?x-image-process=image/resize,m_lfit,h_500,w_500"] },
+            { id: 4, title: "Higher Engineering Mathematics", author: "B.S. Grewal", price: 450, images: ["https://5.imimg.com/data5/SELLER/Default/2022/10/XR/HJ/VT/59907886/whatsapp-image-2022-10-03-at-13-32-36-1000x1000.jpeg"] },
+            { id: 5, title: "Organic Chemistry", author: "Morrison & Boyd", price: 450, images: ["https://m.media-amazon.com/images/I/61rYrfXdLKL._SL1000_.jpg"] },
+            { id: 6, title: "BD Chaurasia's Human Anatomy", author: "B.D. Chaurasia", price: 600, images: ["https://www.clankart.com/user-uploads/advert/BD_chaurasia039s_human_anatomy_book_1_2_3_4_volume1729744165677.jpg"] },
+            { id: 7, title: "Fundamentals of Management", author: "Robbins & Coulter", price: 300, images: ["https://m.media-amazon.com/images/I/61zpoYxV56L._SY385_.jpg"] },
+            { id: 8, title: "To Kill a Mockingbird", author: "Harper Lee", price: 250, images: ["https://m.media-amazon.com/images/I/81a4kCNuH+L._AC_UF1000,1000_QL80_.jpg"] },
+            { id: 9, title: "The Alchemist", author: "Paulo Coelho", price: 150, images: ["https://pictures.abebooks.com/isbn/9780062315007-us.jpg"] },
+            { id: 10, title: "1984", author: "George Orwell", price: 230, images: ["https://m.media-amazon.com/images/I/61NAx5pd6XL._SY522_.jpg"] },
+            { id: 11, title: "Karnali Blues", author: "Buddhisagar", price: 220, images: ["https://choicemandu.com/image/cache/catalog/products/New%20International%20Book/karnali-blues-1000x1000.jpg"] },
+            { id: 12, title: "Atomic Habits", author: "James Clear", price: 150, images: ["https://m.media-amazon.com/images/I/81YkqyaFVEL._AC_UF1000,1000_QL80_.jpg"] },
+            { id: 13, title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", price: 60, images: ["https://m.media-amazon.com/images/I/71t4GuxLCuL._AC_UF1000,1000_QL80_.jpg"] },
+            { id: 14, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", price: 70, images: ["https://m.media-amazon.com/images/I/81BE7eeKzAL._AC_UF1000,1000_QL80_.jpg"] },
+            { id: 15, title: "How to Win Friends and Influence People", author: "Dale Carnegie", price: 150, images: ["https://media.licdn.com/dms/image/v2/D5622AQEWtpohLkmREQ/feedshare-shrink_800/feedshare-shrink_800/0/1731950191498?e=1756944000&v=beta&t=varBIsxonRgVwppUIUVHxgo9_QPBlXyiRFvfTKM4jJE"] }
+        ];
+
+        // --- PAGE-SPECIFIC LOGIC FOR CHECKOUT.HTML ---
+        function initializeCheckoutPage() {
+            const cartIds = getCart().map(item => item.id);
+            const cartItems = books.filter(book => cartIds.includes(book.id));
+            
+            const summaryContainer = document.getElementById('summary-items');
+            const checkoutContainer = document.getElementById('checkout-container');
+            const emptyCartMessage = document.getElementById('empty-cart-redirect');
+            
+            if (cartItems.length === 0) {
+                checkoutContainer.style.display = 'none';
+                emptyCartMessage.style.display = 'block';
+                return;
+            }
+
+            let subtotal = 0;
+            summaryContainer.innerHTML = '';
+            cartItems.forEach(book => {
+                subtotal += book.price;
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex items-center justify-between text-sm';
+                itemElement.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <img src="${book.images[0]}" alt="${book.title}" class="w-12 h-16 object-cover rounded">
+                        <span class="dark:text-gray-300">${book.title}</span>
+                    </div>
+                    <span class="font-medium dark:text-white">Rs. ${book.price.toFixed(2)}</span>
+                `;
+                summaryContainer.appendChild(itemElement);
+            });
+
+            const deliveryFee = 50;
+            document.getElementById('summary-subtotal').textContent = `Rs. ${subtotal.toFixed(2)}`;
+            document.getElementById('summary-delivery').textContent = `Rs. ${deliveryFee.toFixed(2)}`;
+            document.getElementById('summary-total').textContent = `Rs. ${(subtotal + deliveryFee).toFixed(2)}`;
+
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+
+            const checkoutForm = document.getElementById('checkout-form');
+            checkoutForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Order placed successfully! (This is a demo)');
+                
+                localStorage.removeItem('bookCart');
+                window.location.href = 'index.html';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" class=""> <!-- The 'dark' class will be added here by JS -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Book | BookRecycle Nepal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        /* Universal styles for active link and dark mode */
+        .nav-link.active { color: #059669; font-weight: 600; border-bottom: 2px solid #059669; }
+        .dark .nav-link.active { color: #34D399; border-bottom-color: #34D399; }
+        /* Page-specific styles */
+        .drop-zone { border: 2px dashed #40916C; transition: all 0.3s ease; }
+        .drop-zone:hover, .drop-zone--over { border-color: #2D6A4F; background-color: rgba(64, 145, 108, 0.05); }
+        .condition-tooltip { visibility: hidden; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .condition-label:hover + .condition-tooltip { visibility: visible; opacity: 1; }
+    </style>
+</head>
+<body class="font-poppins bg-gray-50 dark:bg-gray-900">
+    
+    <!-- ============================================= -->
+    <!-- == 1. UNIVERSAL NAVIGATION BAR (FOR ALL PAGES) == -->
+    <!-- ============================================= -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-book-open text-2xl text-emerald-800 dark:text-emerald-400"></i>
+                <a href="index.html" class="text-xl font-bold text-emerald-800 dark:text-white">BookRecycle Nepal</a>
+            </div>
+
+            <!-- Primary Navigation (Desktop) -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Home</a>
+                <a href="home.html" id="nav-dashboard-link" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition" style="display: none;">Dashboard</a>
+                <a href="Listing_page.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Listed Books</a>
+                <a href="sell_book.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Sell Book</a>
+            </div>
+
+            <!-- Action Icons (Desktop) -->
+            <div class="hidden md:flex items-center space-x-3">
+                <button id="darkModeToggle" class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="relative group">
+                    <button class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <!-- Dropdown with improved transition -->
+                    <div id="profile-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform scale-95 group-hover:scale-100 border border-gray-200 dark:border-gray-700">
+                        <!-- Dynamic content is added here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 dark:text-gray-300">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="index.html" class="nav-link text-gray-600 dark:text-gray-300 py-2">Home</a>
+                <a href="home.html" id="mobile-nav-dashboard-link" class="nav-link text-gray-600 dark:text-gray-300 py-2" style="display: none;">Dashboard</a>
+                <a href="Listing_page.html" class="nav-link text-gray-600 dark:text-gray-300 py-2">Listed Books</a>
+                <a href="sell_book.html" class="nav-link text-gray-600 dark:text-gray-300 py-2">Sell Book</a>
+                <div id="mobile-nav-auth" class="pt-2 mt-2 border-t border-gray-200 dark:border-gray-600 flex flex-col space-y-2">
+                    <!-- Dynamic content is added here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- YOUR ORIGINAL PAGE CONTENT (UNCHANGED) -->
+    <main class="py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+            <div class="bg-emerald-700 dark:bg-emerald-800 p-6">
+                <h2 class="text-2xl font-bold text-white">List Your Book for Sale</h2>
+                <p class="text-emerald-100 dark:text-emerald-200 mt-1">Fill in the details below to sell your used book</p>
+            </div>
+            
+            <form id="bookForm" class="p-6 space-y-6">
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Book Cover Image</label>
+                    <div id="dropZone" class="drop-zone rounded-lg p-8 text-center cursor-pointer dark:border-emerald-600">
+                        <input type="file" id="bookImage" accept=".jpg,.jpeg,.png" class="hidden">
+                        <div id="uploadContent" class="space-y-2">
+                            <svg class="mx-auto h-12 w-12 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Drag & drop image here, or click to browse</p>
+                        </div>
+                        <div id="imagePreviewContainer" class="hidden">
+                            <img id="imagePreview" class="mx-auto max-h-48 rounded-md" src="" alt="Book cover preview">
+                            <button type="button" id="changeImageBtn" class="mt-2 text-sm text-emerald-600 hover:text-emerald-500">Change Image</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="bookTitle" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Book Title*</label>
+                        <input type="text" id="bookTitle" required placeholder="Enter book title" class="mt-1 block w-full rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border">
+                    </div>
+                    <div>
+                        <label for="bookAuthor" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Author*</label>
+                        <input type="text" id="bookAuthor" required placeholder="Enter author name" class="mt-1 block w-full rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border">
+                    </div>
+                    <div>
+                        <label for="bookSubject" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Subject/Category*</label>
+                        <input type="text" id="bookSubject" required placeholder="e.g. Computer Science, Fiction" class="mt-1 block w-full rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border">
+                    </div>
+                    <div>
+                        <label for="bookEdition" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Edition</label>
+                        <input type="text" id="bookEdition" placeholder="e.g. 3rd Edition" class="mt-1 block w-full rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border">
+                    </div>
+                    <div>
+                        <label for="bookISBN" class="block text-sm font-medium text-gray-700 dark:text-gray-300">ISBN</label>
+                        <input type="text" id="bookISBN" placeholder="Enter 10 or 13 digit ISBN" pattern="\d{10}(\d{3})?" class="mt-1 block w-full rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border">
+                    </div>
+                    <div>
+                        <label for="bookCondition" class="condition-label block text-sm font-medium text-gray-700 dark:text-gray-300">Condition*</label>
+                        <div class="relative">
+                            <select id="bookCondition" required class="mt-1 block w-full rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border">
+                                <option value="" disabled selected>Select book condition</option>
+                                <option value="As New">As New</option>
+                                <option value="Fine">Fine</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Poor">Poor</option>
+                            </select>
+                            <div class="condition-tooltip absolute left-0 mt-2 w-64 bg-white dark:bg-gray-600 p-3 rounded-md shadow-lg z-10 border border-gray-200 dark:border-gray-500">
+                                <h4 class="font-bold text-sm text-emerald-700 dark:text-emerald-400 mb-1">Condition Guide:</h4>
+                                <ul class="text-xs space-y-1 dark:text-gray-300">
+                                    <li><span class="font-medium">As New:</span> Like new, unread, no defects</li>
+                                    <li><span class="font-medium">Fine:</span> Almost new, minor signs of use</li>
+                                    <li><span class="font-medium">Good:</span> Typical used book, some wear</li>
+                                    <li><span class="font-medium">Fair:</span> Worn but complete, readable</li>
+                                    <li><span class="font-medium">Poor:</span> Significant wear, may have defects</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="bookPrice" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Price (Rs)*</label>
+                        <div class="mt-1 relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><span class="text-gray-500 sm:text-sm">Rs</span></div>
+                            <input type="number" id="bookPrice" required placeholder="0.00" min="1" class="block w-full pl-10 rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border">
+                        </div>
+                        <p id="priceSuggestion" class="text-xs text-gray-500 mt-1 hidden">Suggested price: Rs <span id="suggestedMin">100</span> - Rs <span id="suggestedMax">300</span></p>
+                    </div>
+                    <div>
+                        <label for="sellerLocation" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Your Location*</label>
+                        <input type="text" id="sellerLocation" required placeholder="Enter your city or area" class="mt-1 block w-full rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border">
+                    </div>
+                </div>
+                <div>
+                    <label for="additionalNotes" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Additional Notes</label>
+                    <textarea id="additionalNotes" rows="3" placeholder="Any details about the book's condition or special features" class="mt-1 block w-full rounded-md dark:bg-gray-700 dark:border-gray-600 border-gray-300 shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500 focus:ring-opacity-50 p-2 border"></textarea>
+                </div>
+                <div id="previewSection" class="hidden bg-gray-50 dark:bg-gray-700 p-4 rounded-lg border border-gray-200 dark:border-gray-600">
+                    <h3 class="font-medium text-gray-700 dark:text-gray-300 mb-3">Your Listing Preview</h3>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="w-full md:w-1/4"><img id="previewImageDisplay" class="rounded-md w-full h-auto" src="" alt="Book preview"></div>
+                        <div class="w-full md:w-3/4 space-y-1">
+                            <h4 id="previewTitle" class="font-bold text-lg text-emerald-800 dark:text-emerald-400"></h4>
+                            <p id="previewAuthor" class="text-gray-600 dark:text-gray-400"></p>
+                            <p id="previewDetails" class="text-sm text-gray-500"></p>
+                            <div class="flex items-center mt-2">
+                                <span id="previewCondition" class="px-2 py-1 text-xs font-medium rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-300"></span>
+                                <span id="previewPrice" class="ml-3 font-bold text-gray-800 dark:text-white"></span>
+                            </div>
+                            <p id="previewLocation" class="text-sm text-gray-500 mt-2"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-end gap-3 pt-4">
+                    <button type="button" id="previewBtn" class="px-4 py-2 border dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">Preview</button>
+                    <button type="submit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-emerald-900 bg-amber-400 hover:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500">Submit for Verification</button>
+                </div>
+            </form>
+            
+            <div id="successMessage" class="hidden p-6 bg-green-50 dark:bg-gray-700 border-t border-green-200 dark:border-green-800">
+                 <div class="flex items-center">
+                    <div class="flex-shrink-0"><svg class="h-6 w-6 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-green-800 dark:text-green-300">Your book has been submitted!</h3>
+                        <p class="mt-2 text-sm text-green-700 dark:text-green-400">Our team will review it within 24 hours.</p>
+                        <div class="mt-4"><button type="button" id="addAnotherBtn" class="text-sm font-medium text-green-800 dark:text-green-300 hover:text-green-600">List another book</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-emerald-900 text-white pt-12 pb-6 mt-16">
+       <div class="container mx-auto px-4 text-center">
+            <p>© 2025 BookRecycle Nepal. All rights reserved.</p>
+       </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- UNIVERSAL NAVIGATION SCRIPT ---
+            setupUniversalNavbar();
+            initializeUniversalEventListeners();
+            // --- PAGE-SPECIFIC SCRIPT ---
+            initializeSellFormLogic();
+        });
+
+        // --- UNIVERSAL FUNCTIONS ---
+        function setupUniversalNavbar() {
+            function isUserLoggedIn() { return localStorage.getItem('isLoggedIn') === 'true'; }
+            const loggedIn = isUserLoggedIn();
+            const desktopDashboard = document.getElementById('nav-dashboard-link');
+            const mobileDashboard = document.getElementById('mobile-nav-dashboard-link');
+            const profileDropdown = document.getElementById('profile-dropdown');
+            const mobileAuthSection = document.getElementById('mobile-nav-auth');
+
+            if (loggedIn) {
+                desktopDashboard.style.display = 'block';
+                mobileDashboard.style.display = 'block';
+                profileDropdown.innerHTML = `<a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">My Profile</a><a href="#" onclick="logout()" class="block px-4 py-2 text-sm text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700">Logout</a>`;
+                mobileAuthSection.innerHTML = `<a href="profile.html" class="py-2 text-gray-600 dark:text-gray-300">My Profile</a><a href="#" onclick="logout()" class="py-2 text-red-500">Logout</a>`;
+            } else {
+                desktopDashboard.style.display = 'none';
+                mobileDashboard.style.display = 'none';
+                profileDropdown.innerHTML = `<a href="login.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Login</a><a href="register.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Register</a>`;
+                mobileAuthSection.innerHTML = `<a href="login.html" class="block py-2 text-gray-600 dark:text-gray-300">Login</a><a href="register.html" class="block py-2 text-gray-600 dark:text-gray-300">Register</a>`;
+            }
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'index.html';
+        }
+
+        function initializeUniversalEventListeners() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenuButton) mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) {
+                if (localStorage.getItem('darkMode') === 'enabled') document.documentElement.classList.add('dark');
+                darkModeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'enabled' : 'disabled');
+                });
+            }
+        }
+
+        // --- PAGE-SPECIFIC LOGIC FOR SELL FORM ---
+        function initializeSellFormLogic() {
+            const bookForm = document.getElementById('bookForm');
+            if (!bookForm) return;
+
+            // DOM Elements
+            const dropZone = document.getElementById('dropZone');
+            const bookImageInput = document.getElementById('bookImage');
+            const uploadContent = document.getElementById('uploadContent');
+            const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+            const imagePreview = document.getElementById('imagePreview');
+            const changeImageBtn = document.getElementById('changeImageBtn');
+            const previewBtn = document.getElementById('previewBtn');
+            const previewSection = document.getElementById('previewSection');
+            const successMessage = document.getElementById('successMessage');
+            const addAnotherBtn = document.getElementById('addAnotherBtn');
+            const bookConditionSelect = document.getElementById('bookCondition');
+            const priceSuggestion = document.getElementById('priceSuggestion');
+            const suggestedMin = document.getElementById('suggestedMin');
+            const suggestedMax = document.getElementById('suggestedMax');
+            const bookPriceInput = document.getElementById('bookPrice');
+            const previewImageDisplay = document.getElementById('previewImageDisplay');
+            const previewTitle = document.getElementById('previewTitle');
+            const previewAuthor = document.getElementById('previewAuthor');
+            const previewDetails = document.getElementById('previewDetails');
+            const previewCondition = document.getElementById('previewCondition');
+            const previewPrice = document.getElementById('previewPrice');
+            const previewLocation = document.getElementById('previewLocation');
+
+            // Drag and drop functionality
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => dropZone.addEventListener(eventName, preventDefaults, false));
+            function preventDefaults(e) { e.preventDefault(); e.stopPropagation(); }
+            ['dragenter', 'dragover'].forEach(eventName => dropZone.addEventListener(eventName, () => dropZone.classList.add('drop-zone--over'), false));
+            ['dragleave', 'drop'].forEach(eventName => dropZone.addEventListener(eventName, () => dropZone.classList.remove('drop-zone--over'), false));
+            dropZone.addEventListener('drop', e => handleFiles(e.dataTransfer.files), false);
+            dropZone.addEventListener('click', () => bookImageInput.click());
+            bookImageInput.addEventListener('change', function() { if (this.files.length) handleFiles(this.files); });
+            changeImageBtn.addEventListener('click', () => bookImageInput.click());
+
+            function handleFiles(files) {
+                const file = files[0];
+                if (!file || !['image/jpeg', 'image/jpg', 'image/png'].includes(file.type)) { alert('Please upload a valid image file (JPG, PNG).'); return; }
+                if (file.size > 5 * 1024 * 1024) { alert('File size cannot exceed 5MB.'); return; }
+                const reader = new FileReader();
+                reader.onload = e => {
+                    imagePreview.src = e.target.result;
+                    uploadContent.classList.add('hidden');
+                    imagePreviewContainer.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // Preview and Submission Logic
+            previewBtn.addEventListener('click', function() { if (validateForm()) { updatePreview(); previewSection.classList.remove('hidden'); previewSection.scrollIntoView({ behavior: 'smooth' }); } });
+            bookForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!validateForm()) return;
+                
+                const bookData = {
+                    title: document.getElementById('bookTitle').value,
+                    author: document.getElementById('bookAuthor').value,
+                    subject: document.getElementById('bookSubject').value,
+                    edition: document.getElementById('bookEdition').value,
+                    isbn: document.getElementById('bookISBN').value,
+                    condition: document.getElementById('bookCondition').value,
+                    price: document.getElementById('bookPrice').value,
+                    location: document.getElementById('sellerLocation').value,
+                    notes: document.getElementById('additionalNotes').value,
+                    image: imagePreview.src,
+                    status: 'pending',
+                    date: new Date().toISOString()
+                };
+                
+                let books = JSON.parse(localStorage.getItem('submittedBooks') || '[]');
+                books.push(bookData);
+                localStorage.setItem('submittedBooks', JSON.stringify(books));
+                
+                bookForm.classList.add('hidden');
+                previewSection.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+            });
+
+            addAnotherBtn.addEventListener('click', function() {
+                bookForm.reset();
+                successMessage.classList.add('hidden');
+                bookForm.classList.remove('hidden');
+                uploadContent.classList.remove('hidden');
+                imagePreviewContainer.classList.add('hidden');
+                imagePreview.src = '';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            function validateForm() {
+                const requiredFields = ['bookTitle', 'bookAuthor', 'bookSubject', 'bookCondition', 'bookPrice', 'sellerLocation'];
+                let isValid = true;
+                requiredFields.forEach(id => {
+                    const field = document.getElementById(id);
+                    field.classList.remove('border-red-500');
+                    if (!field.value.trim()) {
+                        field.classList.add('border-red-500');
+                        isValid = false;
+                    }
+                });
+                if (!imagePreview.src) {
+                    alert('Please upload a book cover image.');
+                    isValid = false;
+                }
+                return isValid;
+            }
+
+            function updatePreview() {
+                previewImageDisplay.src = imagePreview.src;
+                previewTitle.textContent = document.getElementById('bookTitle').value;
+                previewAuthor.textContent = `by ${document.getElementById('bookAuthor').value}`;
+                const edition = document.getElementById('bookEdition').value;
+                const subject = document.getElementById('bookSubject').value;
+                previewDetails.textContent = `${edition ? edition + ' • ' : ''}${subject}`;
+                previewCondition.textContent = document.getElementById('bookCondition').value;
+                previewPrice.textContent = `Rs ${document.getElementById('bookPrice').value}`;
+                previewLocation.textContent = document.getElementById('sellerLocation').value;
+            }
+        }
+    </script>
+</body>
+</html>

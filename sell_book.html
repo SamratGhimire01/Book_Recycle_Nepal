@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class=""> <!-- The 'dark' class will be added here by JS -->
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Book Listings | BookRecycle Nepal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .nav-link.active { color: #059669; font-weight: 600; border-bottom: 2px solid #059669; }
+        .dark .nav-link.active { color: #34D399; border-bottom-color: #34D399; }
+        .book-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+        button.edit-btn { background-color: #fbbf24; color: #000; }
+        button.edit-btn:hover { background-color: #f59e0b; }
+        button.delete-btn { background-color: #ef4444; color: white; }
+        button.delete-btn:hover { background-color: #dc2626; }
+        button:disabled { background-color: #d1d5db; color: #6b7280; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+
+    <!-- ============================================= -->
+    <!-- == UNIVERSAL NAVIGATION BAR (FOR ALL PAGES)  == -->
+    <!-- ============================================= -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-book-open text-2xl text-emerald-800 dark:text-emerald-400"></i>
+                <a href="index.html" class="text-xl font-bold text-emerald-800 dark:text-white">BookRecycle Nepal</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Home</a>
+                <a href="home.html" id="nav-dashboard-link" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition" style="display: none;">Dashboard</a>
+                <a href="Listing_page.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Listed Books</a>
+                <a href="sell_book.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Sell Book</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-3">
+                <button id="darkModeToggle" class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i class="fas fa-moon"></i></button>
+                <a href="cart.html" class="relative p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+                </a>
+                <div class="relative group">
+                    <button class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none"><i class="fas fa-user"></i></button>
+                    <div id="profile-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform scale-95 group-hover:scale-100 border border-gray-200 dark:border-gray-700"></div>
+                </div>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 dark:text-gray-300"><i class="fas fa-bars text-2xl"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+            <!-- Mobile Menu Content -->
+        </div>
+    </nav>
+
+    <!-- YOUR ORIGINAL PAGE CONTENT -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 dark:text-white">My Listed Books</h1>
+            <div class="relative">
+                <select id="filterStatus" class="block appearance-none bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-2 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="all">All Books</option>
+                    <option value="pending">Pending Verification</option>
+                    <option value="available">Available</option>
+                    <option value="sold">Sold</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700 dark:text-gray-300">
+                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                </div>
+            </div>
+        </div>
+        <div id="booksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-gray-800 rounded-lg">
+            <i class="fas fa-box-open text-5xl text-gray-400 mb-4"></i>
+            <h3 class="text-xl font-medium text-gray-900 dark:text-white">No Books Found</h3>
+            <p class="text-gray-500 dark:text-gray-400 mt-1">There are no books matching your filter.</p>
+        </div>
+    </main>
+    <footer class="bg-emerald-900 text-white pt-12 pb-6 mt-16 text-center">
+       <p>© 2025 BookRecycle Nepal. All rights reserved.</p>
+    </footer>
+
+    <!-- COMPLETE AND INTEGRATED SCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup universal components first
+            setupUniversalNavbar();
+            initializeUniversalEventListeners();
+            // Then run page-specific logic
+            initializeListingPageLogic();
+        });
+
+        // --- UNIVERSAL FUNCTIONS ---
+        function setupUniversalNavbar() {
+            function isUserLoggedIn() { return localStorage.getItem('isLoggedIn') === 'true'; }
+            const loggedIn = isUserLoggedIn();
+            const desktopDashboard = document.getElementById('nav-dashboard-link');
+            const profileDropdown = document.getElementById('profile-dropdown');
+            // ... (Add mobile nav elements if they exist)
+
+            if (loggedIn) {
+                if (desktopDashboard) desktopDashboard.style.display = 'block';
+                if (profileDropdown) profileDropdown.innerHTML = `<a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">My Profile</a><a href="#" onclick="logout()" class="block px-4 py-2 text-sm text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700">Logout</a>`;
+            } else {
+                if (desktopDashboard) desktopDashboard.style.display = 'none';
+                if (profileDropdown) profileDropdown.innerHTML = `<a href="login.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Login</a><a href="register.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Register</a>`;
+            }
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) { link.classList.add('active'); }
+            });
+            updateCartCounter();
+        }
+
+        function initializeUniversalEventListeners() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenuButton && mobileMenu) mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) {
+                if (localStorage.getItem('darkMode') === 'enabled') document.documentElement.classList.add('dark');
+                darkModeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'enabled' : 'disabled');
+                });
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("isLoggedIn");
+            window.location.href = "login.html";
+        }
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem('bookCart')) || [];
+        }
+
+        function updateCartCounter() {
+            const cart = getCart();
+            const counter = document.getElementById('cart-counter');
+            if (counter) {
+                counter.textContent = cart.length;
+                counter.style.display = cart.length > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // --- YOUR ORIGINAL PAGE-SPECIFIC LOGIC ---
+        function initializeListingPageLogic() {
+            const booksContainer = document.getElementById('booksContainer');
+            const filterStatus = document.getElementById('filterStatus');
+            const emptyState = document.getElementById('emptyState');
+
+            if (!booksContainer || !filterStatus || !emptyState) return;
+
+            let books = JSON.parse(localStorage.getItem('submittedBooks')) || [];
+            const hardcodedSold = [
+                { id: 'sold-1', title: "Learn Python the Hard Way", author: "Zed A. Shaw", edition: "3rd", subject: "Programming", condition: "Like New", price: "450", location: "Kathmandu", status: "sold", image: "https://images.unsplash.com/photo-1512820790803-83ca734da794" },
+                { id: 'sold-2', title: "Engineering Mathematics I", author: "Dr. B.S. Grewal", edition: "42nd", subject: "Mathematics", condition: "Used", price: "250", location: "Patan", status: "sold", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" }
+            ];
+            hardcodedSold.forEach(soldBook => {
+                if (!books.find(b => b.title === soldBook.title)) { books.push(soldBook); }
+            });
+
+            filterStatus.addEventListener('change', renderBooks);
+            renderBooks();
+
+            function saveBooks() {
+                const toSave = books.filter(b => !b.id?.toString().startsWith('sold-'));
+                localStorage.setItem('submittedBooks', JSON.stringify(toSave));
+            }
+
+            function renderBooks() {
+                const selected = filterStatus.value;
+                let filtered = selected === 'all' ? books : books.filter(b => {
+                    if(selected === 'approved') return b.status === 'available' || b.status === 'Available';
+                    if(selected === 'available') return b.status === 'available' || b.status === 'Available';
+                    return b.status === selected;
+                });
+
+                if (filtered.length === 0) {
+                    booksContainer.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+                emptyState.classList.add('hidden');
+                booksContainer.innerHTML = '';
+
+                filtered.forEach((book, index) => {
+                    // Use index for a unique temporary ID if book.id is missing
+                    const bookId = book.id || `temp-${index}`;
+                    
+                    let statusText = book.status.charAt(0).toUpperCase() + book.status.slice(1);
+                    let statusColor = 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
+                    if (book.status.toLowerCase() === 'sold') {
+                        statusText = 'Sold';
+                        statusColor = 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
+                    } else if (book.status.toLowerCase() === 'pending') {
+                        statusText = 'Pending Verification';
+                        statusColor = 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+                    }
+
+                    const isEditable = !bookId.toString().startsWith('sold-');
+
+                    const card = document.createElement('div');
+                    card.className = 'book-card bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden flex flex-col relative';
+                    card.innerHTML = `
+                        <div class="relative">
+                            <img class="w-full h-48 object-cover" src="${book.image || 'https://via.placeholder.com/300x200?text=No+Image'}" alt="${book.title}" />
+                            <span class="absolute top-2 right-2 px-2 py-1 text-xs font-semibold rounded-full ${statusColor}">${statusText}</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-1 truncate">${book.title}</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-2">by ${book.author}</p>
+                            <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-2">
+                                <span>${book.edition || ''} Edition</span><span class="mx-2">•</span><span>${book.subject || ''}</span>
+                            </div>
+                            <div class="mt-auto pt-3 flex justify-between items-center">
+                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300">${book.condition}</span>
+                                <span class="text-lg font-bold text-emerald-600 dark:text-emerald-400">Rs ${book.price}</span>
+                            </div>
+                            <div class="mt-3 flex space-x-2">
+                                <button class="edit-btn px-3 py-1 rounded text-sm font-medium transition" ${isEditable ? '' : 'disabled'} data-id="${bookId}"><i class="fas fa-edit mr-1"></i>Edit</button>
+                                <button class="delete-btn px-3 py-1 rounded text-sm font-medium transition" ${isEditable ? '' : 'disabled'} data-id="${bookId}"><i class="fas fa-trash-alt mr-1"></i>Delete</button>
+                            </div>
+                        </div>
+                    `;
+                    booksContainer.appendChild(card);
+                });
+
+                document.querySelectorAll('.edit-btn').forEach(button => button.addEventListener('click', handleEdit));
+                document.querySelectorAll('.delete-btn').forEach(button => button.addEventListener('click', handleDelete));
+            }
+
+            function handleDelete(event) {
+                const id = event.currentTarget.dataset.id;
+                if (!id || !confirm('Are you sure you want to delete this book? This action cannot be undone.')) return;
+                
+                // Find the book to delete
+                const bookIndex = books.findIndex(book => (book.id || `temp-${books.indexOf(book)}`) === id);
+                if (bookIndex === -1) return;
+                
+                // Remove from array
+                books.splice(bookIndex, 1);
+                
+                // Save and re-render
+                saveBooks();
+                renderBooks();
+                
+                // Show confirmation message
+                showToast('Book deleted successfully', 'success');
+            }
+
+            function handleEdit(event) {
+                const id = event.currentTarget.dataset.id;
+                if (!id) return;
+                
+                const bookIndex = books.findIndex(b => (b.id || `temp-${books.indexOf(b)}`) === id);
+                if (bookIndex === -1) return;
+                
+                const book = books[bookIndex];
+                
+                // Create a modal for editing
+                const editModal = document.createElement('div');
+                editModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                editModal.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 w-full max-w-md">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">Edit Book Details</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title</label>
+                                <input type="text" id="edit-title" value="${book.title}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 dark:bg-gray-700 dark:text-white">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Author</label>
+                                <input type="text" id="edit-author" value="${book.author}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 dark:bg-gray-700 dark:text-white">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Price (Rs)</label>
+                                <input type="number" id="edit-price" value="${book.price}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 dark:bg-gray-700 dark:text-white">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Condition</label>
+                                <select id="edit-condition" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 dark:bg-gray-700 dark:text-white">
+                                    <option value="New" ${book.condition === 'New' ? 'selected' : ''}>New</option>
+                                    <option value="Like New" ${book.condition === 'Like New' ? 'selected' : ''}>Like New</option>
+                                    <option value="Used" ${book.condition === 'Used' ? 'selected' : ''}>Used</option>
+                                    <option value="Fair" ${book.condition === 'Fair' ? 'selected' : ''}>Fair</option>
+                                    <option value="Poor" ${book.condition === 'Poor' ? 'selected' : ''}>Poor</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
+                                <select id="edit-status" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 dark:bg-gray-700 dark:text-white">
+                                    <option value="pending" ${book.status === 'pending' ? 'selected' : ''}>Pending Verification</option>
+                                    <option value="available" ${book.status === 'available' || book.status === 'Available' ? 'selected' : ''}>Available</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-end space-x-3">
+                            <button type="button" id="cancel-edit" class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">Cancel</button>
+                            <button type="button" id="save-edit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">Save Changes</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(editModal);
+                
+                // Handle cancel button
+                document.getElementById('cancel-edit').addEventListener('click', () => {
+                    document.body.removeChild(editModal);
+                });
+                
+                // Handle save button
+                document.getElementById('save-edit').addEventListener('click', () => {
+                    // Get updated values
+                    const updatedTitle = document.getElementById('edit-title').value.trim();
+                    const updatedAuthor = document.getElementById('edit-author').value.trim();
+                    const updatedPrice = document.getElementById('edit-price').value.trim();
+                    const updatedCondition = document.getElementById('edit-condition').value;
+                    const updatedStatus = document.getElementById('edit-status').value;
+                    
+                    // Validate inputs
+                    if (!updatedTitle || !updatedAuthor || !updatedPrice) {
+                        showToast('Please fill in all required fields', 'error');
+                        return;
+                    }
+                    
+                    // Update book
+                    books[bookIndex] = {
+                        ...books[bookIndex],
+                        title: updatedTitle,
+                        author: updatedAuthor,
+                        price: updatedPrice,
+                        condition: updatedCondition,
+                        status: updatedStatus
+                    };
+                    
+                    // Save and re-render
+                    saveBooks();
+                    renderBooks();
+                    
+                    // Close modal and show success message
+                    document.body.removeChild(editModal);
+                    showToast('Book updated successfully', 'success');
+                });
+            }
+            
+            function showToast(message, type) {
+                const toast = document.createElement('div');
+                toast.className = `fixed top-4 right-4 px-4 py-2 rounded-md shadow-lg text-white ${
+                    type === 'success' ? 'bg-green-500' : 'bg-red-500'
+                } z-50 transform transition-all duration-300 ease-in-out`;
+                toast.textContent = message;
+                
+                document.body.appendChild(toast);
+                
+                // Auto-remove after 3 seconds
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => {
+                        document.body.removeChild(toast);
+                    }, 300);
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>

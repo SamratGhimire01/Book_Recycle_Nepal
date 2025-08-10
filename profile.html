@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Profile Dashboard | BookRecycle Nepal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .nav-link.active { color: #059669; font-weight: 600; border-bottom: 2px solid #059669; }
+        .dark .nav-link.active { color: #34D399; border-bottom-color: #34D399; }
+        /* Style for editable input fields */
+        input.editable { 
+            background-color: #F0FFF4; 
+            border-bottom: 1px solid #a0aec0;
+        }
+        .dark input.editable { 
+            background-color: #065F46; 
+            border-bottom-color: #4A5568;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+
+    <!-- UNIVERSAL NAVIGATION BAR -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-book-open text-2xl text-emerald-800 dark:text-emerald-400"></i>
+                <a href="index.html" class="text-xl font-bold text-emerald-800 dark:text-white">BookRecycle Nepal</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Home</a>
+                <a href="home.html" id="nav-dashboard-link" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Dashboard</a>
+                <a href="Listing_page.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Listed Books</a>
+                <a href="sell_book.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Sell Book</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-3">
+                <button id="darkModeToggle" class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i class="fas fa-moon"></i></button>
+                <a href="cart.html" class="relative p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+                </a>
+                <div class="relative group">
+                    <button class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none"><i class="fas fa-user"></i></button>
+                    <div id="profile-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform scale-95 group-hover:scale-100 border border-gray-200 dark:border-gray-700"></div>
+                </div>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 dark:text-gray-300"><i class="fas fa-bars text-2xl"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700"></div>
+    </nav>
+
+    <!-- Main Content: Profile Dashboard -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 dark:text-white">My Dashboard</h1>
+            <p class="text-gray-500 dark:text-gray-400">Welcome to your personal space</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg h-full">
+                    <div class="text-center">
+                        <img src="photo1.png" alt="User Avatar" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-emerald-500">
+                        <h2 id="profile-name-display" class="text-2xl font-bold dark:text-white">Samrat Ghimire</h2>
+                    </div>
+                    <div class="border-t dark:border-gray-700 my-6"></div>
+                    <form id="profile-form" class="space-y-4">
+                        <div>
+                            <label for="fullName" class="text-xs font-medium text-gray-500 dark:text-gray-400">Full Name</label>
+                            <input type="text" id="fullName" readonly class="w-full bg-transparent border-none p-1 text-base dark:text-white focus:outline-none focus:ring-0">
+                        </div>
+                        <div>
+                            <label for="email" class="text-xs font-medium text-gray-500 dark:text-gray-400">Email Address</label>
+                            <input type="email" id="email" readonly class="w-full bg-transparent border-none p-1 text-base dark:text-white focus:outline-none focus:ring-0">
+                        </div>
+                        <div>
+                            <label for="phone" class="text-xs font-medium text-gray-500 dark:text-gray-400">Phone</label>
+                            <input type="tel" id="phone" readonly class="w-full bg-transparent border-none p-1 text-base dark:text-white focus:outline-none focus:ring-0">
+                        </div>
+                        <div class="pt-4">
+                             <button id="edit-profile-btn" type="button" class="w-full px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">Edit Profile</button>
+                             <button id="save-changes-btn" type="button" class="hidden w-full px-4 py-3 bg-amber-400 hover:bg-amber-500 text-emerald-900 font-bold rounded-lg transition">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold dark:text-white">My Listed Books</h3>
+                        <a href="sell_book.html" class="px-3 py-1 text-sm bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition">View All</a>
+                    </div>
+                    <div id="user-books-list" class="space-y-3"></div>
+                    <div id="no-user-books" class="hidden text-center text-gray-500 dark:text-gray-400 py-4">
+                        <p>You haven't listed any books yet.</p>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold dark:text-white">My Shopping Cart</h3>
+                        <a href="cart.html" class="px-3 py-1 text-sm bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition">View Cart</a>
+                    </div>
+                    <div id="user-cart-list" class="space-y-3"></div>
+                    <div id="no-cart-items" class="hidden text-center text-gray-500 dark:text-gray-400 py-4">
+                        <p>Your shopping cart is empty.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupUniversalNavbar();
+            initializeUniversalEventListeners();
+            initializeProfilePage();
+        });
+
+        // --- UNIVERSAL NAVIGATION BAR LOGIC ---
+        function setupUniversalNavbar() {
+            function isUserLoggedIn() { return localStorage.getItem('isLoggedIn') === 'true'; }
+            const loggedIn = isUserLoggedIn();
+            const desktopDashboard = document.getElementById('nav-dashboard-link');
+            const profileDropdown = document.getElementById('profile-dropdown');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            let navLinksHTML, authLinksHTML;
+
+            if (loggedIn) {
+                desktopDashboard.style.display = 'block';
+                profileDropdown.innerHTML = `<a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">My Profile</a><a href="#" onclick="logout()" class="block px-4 py-2 text-sm text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700">Logout</a>`;
+                navLinksHTML = `<a href="index.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Home</a><a href="home.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Dashboard</a><a href="Listing_page.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Listed Books</a><a href="sell_book.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Sell Book</a>`;
+                authLinksHTML = `<div class="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><a href="profile.html" class="block py-2 text-gray-600 dark:text-gray-300">My Profile</a><a href="#" onclick="logout()" class="block py-2 text-red-500">Logout</a></div>`;
+            } else {
+                desktopDashboard.style.display = 'none';
+                profileDropdown.innerHTML = `<a href="login.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Login</a><a href="register.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Register</a>`;
+                navLinksHTML = `<a href="index.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Home</a><a href="Listing_page.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Listed Books</a><a href="sell_book.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Sell Book</a>`;
+                authLinksHTML = `<div class="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><a href="login.html" class="block py-2 text-gray-600 dark:text-gray-300">Login</a><a href="register.html" class="block py-2 text-gray-600 dark:text-gray-300">Register</a></div>`;
+            }
+
+            if(mobileMenu) mobileMenu.innerHTML = `<div class="px-4 py-3 space-y-2">${navLinksHTML}${authLinksHTML}</div>`;
+            
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) { link.classList.add('active'); }
+            });
+            updateCartCounter();
+        }
+
+        function initializeUniversalEventListeners() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenuButton) mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) {
+                if (localStorage.getItem('darkMode') === 'enabled') document.documentElement.classList.add('dark');
+                darkModeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'enabled' : 'disabled');
+                });
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('bookCart');
+            window.location.href = 'login.html';
+        }
+
+        function getCart() { return JSON.parse(localStorage.getItem('bookCart')) || []; }
+        function updateCartCounter() {
+            const counter = document.getElementById('cart-counter');
+            if (counter) {
+                const cart = getCart();
+                counter.textContent = cart.length;
+                counter.style.display = cart.length > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // --- DATA SOURCE (Must be identical to other pages) ---
+const books = [
+    // --- Academic & Textbooks ---
+    {
+        id: 1, title: "Concepts of Physics (Vol. 1 & 2)", author: "H.C. Verma", price: 350, condition: "Good", status: "Available", category: "science",
+        description: "The quintessential physics textbook for +2 and engineering entrance preparation. Known for its clear concepts and challenging problems.",
+        images: [
+            "https://5.imimg.com/data5/ANDROID/Default/2021/5/TB/KF/FI/64081808/1621056740586-jpg-1000x1000.jpg",
+            "https://5.imimg.com/data5/ANDROID/Default/2021/5/ER/XX/HS/64081808/product-1000x1000.jpg",
+            "https://5.imimg.com/data5/ANDROID/Default/2021/5/HB/GB/VN/64081808/product-1000x1000.jpg"
+        ]
+    },
+    {
+        id: 2, title: "A Textbook of Mathematics Grade 12", author: "Dr. R.S. Aggarwal", price: 450, condition: "Fine", status: "Available", category: "science",
+        description: "A comprehensive mathematics textbook for students in their final year of high school, covering calculus, algebra, and vectors.",
+        images: [
+             "https://m.media-amazon.com/images/I/71AKOip5I4L._SY425_.jpg",
+            "https://m.media-amazon.com/images/I/71mWH86sDeL._SY425_.jpg",
+            "https://m.media-amazon.com/images/I/71xUSzBSH+L._SY425_.jpg"
+        ]
+    },
+    {
+        id: 3, title: "Business Studies Grade 11", author: "NEB Curriculum", price: 190, condition: "Good", status: "Available", category: "management",
+        description: "Official textbook for Grade 11 Business Studies as per the curriculum of the National Examinations Board (NEB) of Nepal.",
+        images: [
+            "https://cdn03.hamrobazaar.com/User/Posts/2023/07/30/88bec570-4bfc-b352-cdad-f45316aa2f26.webp?x-image-process=image/resize,m_lfit,h_500,w_500",
+            "https://cdn03.hamrobazaar.com/User/Posts/2023/07/30/aded369e-c698-cd9d-a607-5cf7396e7f76.webp?x-image-process=image/resize,m_lfit,h_500,w_500"
+        ]
+    },
+    {
+        id: 4, title: "Higher Engineering Mathematics", author: "B.S. Grewal", price: 450, condition: "Fine", status: "Available", category: "engineering",
+        description: "The definitive guide for undergraduate engineering students, covering all essential mathematical topics required for various engineering disciplines.",
+        images: [
+            "https://5.imimg.com/data5/SELLER/Default/2022/10/XR/HJ/VT/59907886/whatsapp-image-2022-10-03-at-13-32-36-1000x1000.jpeg",
+            "https://5.imimg.com/data5/SELLER/Default/2022/10/RP/BP/OX/59907886/whatsapp-image-2022-10-03-at-13-32-56-1000x1000.jpeg"
+        ]
+    },
+    {
+        id: 5, title: "Organic Chemistry", author: "Morrison & Boyd", price: 450, condition: "As New", status: "Available", category: "science",
+        description: "A classic and highly respected textbook for organic chemistry, known for its detailed mechanisms and logical approach to the subject.",
+        images: [
+            "https://m.media-amazon.com/images/I/61rYrfXdLKL._SL1000_.jpg"
+        ]
+    },
+    {
+        id: 6, title: "BD Chaurasia's Human Anatomy", author: "B.D. Chaurasia", price: 600, condition: "As New", status: "Available", category: "medical",
+        description: "A cornerstone for medical students, this set provides a detailed and well-illustrated guide to human anatomy, region by region.",
+        images: [
+            "https://www.clankart.com/user-uploads/advert/BD_chaurasia039s_human_anatomy_book_1_2_3_4_volume1729744165677.jpg"
+        ]
+    },
+    {
+        id: 7, title: "Fundamentals of Management", author: "Robbins & Coulter", price: 300, condition: "Good", status: "Sold", category: "management",
+        description: "An essential guide to the core concepts of management, covering planning, organizing, leading, and controlling in a modern context.",
+        images: [
+            "https://m.media-amazon.com/images/I/61zpoYxV56L._SY385_.jpg",
+            "https://m.media-amazon.com/images/I/81jCpPFWEiL._SY385_.jpg"
+        ]
+    },
+    // --- Fiction & Literature ---
+    {
+        id: 8, title: "To Kill a Mockingbird", author: "Harper Lee", price: 250, condition: "Good", status: "Available", category: "literature",
+        description: "A timeless classic of American literature, this Pulitzer Prize-winning novel explores profound themes of racial injustice, moral growth, and the loss of innocence.",
+        images: [
+            "https://m.media-amazon.com/images/I/81a4kCNuH+L._AC_UF1000,1000_QL80_.jpg",
+            "https://cdn.britannica.com/21/182021-050-666DB6B1/book-cover-To-Kill-a-Mockingbird-many-1961.jpg"
+        ]
+    },
+    {
+        id: 9, title: "The Alchemist", author: "Paulo Coelho", price: 150, condition: "Fine", status: "Available", category: "literature",
+        description: "An enchanting fable about following your dream, this story has inspired millions worldwide to listen to their hearts and pursue their destinies.",
+        images: [
+            "https://pictures.abebooks.com/isbn/9780062315007-us.jpg"
+        ]
+    },
+    {
+        id: 10, title: "1984", author: "George Orwell", price: 230, condition: "Good", status: "Sold", category: "literature",
+        description: "George Orwell's dystopian masterpiece, a chilling vision of a totalitarian future where critical thought is suppressed and truth is manipulated.",
+        images: [
+            "https://m.media-amazon.com/images/I/61NAx5pd6XL._SY522_.jpg",
+            "https://m.media-amazon.com/images/I/51rIWdudtnL._SY522_.jpg",
+            "https://m.media-amazon.com/images/I/81Wu8NC+bfL._SY522_.jpg"
+        ]
+    },
+    {
+        id: 11, title: "Karnali Blues", author: "Buddhisagar", price: 220, condition: "Fine", status: "Available", category: "literature",
+        description: "A celebrated Nepali novel that beautifully captures the story of a father and son against the backdrop of life in the Karnali region.",
+        images: [
+            "https://scontent.fktm17-1.fna.fbcdn.net/v/t39.30808-6/480430367_2895576530622907_2400580510972694014_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=oRBht6KcFEYQ7kNvwGreyGj&_nc_oc=Adkq1DMLtnCs0whvdEg4yl23_pqtk7mqmjLe1TwGxyc_hVakAaT7JaXbk3SwFHsmxmc&_nc_zt=23&_nc_ht=scontent.fktm17-1.fna&_nc_gid=xYMwHgfTJRk85ff9XETeFQ&oh=00_AfRIQu-j-KlzH-Qx1SraJE844c07sF-j2zvunXDOlIv4eQ&oe=6894DE46"
+            ,"https://choicemandu.com/image/cache/catalog/products/New%20International%20Book/karnali-blues-1000x1000.jpg"
+        ]
+    },
+    // --- Self-Help ---
+    {
+        id: 12, title: "Atomic Habits", author: "James Clear", price: 150, condition: "As New", status: "Available", category: "self-help",
+        description: "A practical guide on how to build good habits and break bad ones, offering a framework for improving every day.",
+        images: [
+            "https://m.media-amazon.com/images/I/81YkqyaFVEL._AC_UF1000,1000_QL80_.jpg"
+        ]
+    },
+    {
+        id: 13, title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", price: 60, condition: "Good", status: "Available", category: "self-help",
+        description: "A counterintuitive approach to living a good life, arguing that improving our lives hinges not on turning lemons into lemonade, but on learning to stomach lemons better.",
+        images: [
+            "https://m.media-amazon.com/images/I/71t4GuxLCuL._AC_UF1000,1000_QL80_.jpg"
+        ]
+    },
+    {
+        id: 14, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", price: 70, condition: "Fine", status: "Available", category: "self-help",
+        description: "The classic personal finance book that challenges the way we think about money and investing, told through the lens of two fathers with different perspectives.",
+        images: [
+            "https://m.media-amazon.com/images/I/81BE7eeKzAL._AC_UF1000,1000_QL80_.jpg"
+        ]
+    },
+    {
+        id: 15, title: "How to Win Friends and Influence People", author: "Dale Carnegie", price: 150, condition: "Good", status: "Sold", category: "self-help",
+        description: "A timeless bestseller packed with rock-solid advice that has carried thousands of now famous people up the ladder of success in their business and personal lives.",
+        images: [
+            "https://media.licdn.com/dms/image/v2/D5622AQEWtpohLkmREQ/feedshare-shrink_800/feedshare-shrink_800/0/1731950191498?e=1756944000&v=beta&t=varBIsxonRgVwppUIUVHxgo9_QPBlXyiRFvfTKM4jJE",
+            "https://images.squarespace-cdn.com/content/v1/5d8fc40ed3f19b71ebb703a6/36f9f079-4dec-4fc1-a853-63e553e72d97/How+to+Win+Friends+and+Influence+People+by+Dale+Carnegie.JPEG?format=750w"
+        ]
+    }
+];
+
+        // --- PAGE-SPECIFIC LOGIC FOR PROFILE.HTML ---
+        function initializeProfilePage() {
+            const form = document.getElementById('profile-form');
+            const fullNameInput = document.getElementById('fullName');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const nameDisplay = document.getElementById('profile-name-display');
+            const editBtn = document.getElementById('edit-profile-btn');
+            const saveBtn = document.getElementById('save-changes-btn');
+            const formInputs = [fullNameInput, emailInput, phoneInput];
+
+            let userData = {
+                fullName: "Samrat Ghimire",
+                email: "samrat01@gmail.com",
+                phone: "9823045928",
+            };
+
+            function populateForm() {
+                fullNameInput.value = userData.fullName;
+                emailInput.value = userData.email;
+                phoneInput.value = userData.phone;
+                nameDisplay.textContent = userData.fullName;
+            }
+
+            function setFormEditable(isEditable) {
+                formInputs.forEach(input => {
+                    input.readOnly = !isEditable;
+                    input.classList.toggle('editable', isEditable);
+                });
+                editBtn.classList.toggle('hidden', isEditable);
+                saveBtn.classList.toggle('hidden', !isEditable);
+            }
+
+            populateForm();
+            setFormEditable(false);
+
+            editBtn.addEventListener('click', () => setFormEditable(true));
+            saveBtn.addEventListener('click', () => {
+                userData.fullName = fullNameInput.value;
+                userData.email = emailInput.value;
+                userData.phone = phoneInput.value;
+                populateForm();
+                setFormEditable(false);
+                alert('Profile updated successfully!');
+            });
+
+            // Render Listed Books
+            const userListedBooks = JSON.parse(localStorage.getItem('submittedBooks')) || [];
+            const userBooksList = document.getElementById('user-books-list');
+            const noUserBooksMessage = document.getElementById('no-user-books');
+            if (userListedBooks.length > 0) {
+                userBooksList.innerHTML = '';
+                userListedBooks.slice(0, 3).forEach(book => {
+                    const item = document.createElement('div');
+                    item.className = 'flex justify-between items-center p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700';
+                    item.innerHTML = `<span>${book.title}</span><span class="text-sm font-medium ${book.status === 'pending' ? 'text-yellow-500' : 'text-green-500'}">${book.status}</span>`;
+                    userBooksList.appendChild(item);
+                });
+            } else {
+                noUserBooksMessage.style.display = 'block';
+            }
+
+            // Render Cart Items
+            const cartIds = getCart().map(item => item.id);
+            const cartItems = books.filter(book => cartIds.includes(book.id));
+            const userCartList = document.getElementById('user-cart-list');
+            const noCartItemsMessage = document.getElementById('no-cart-items');
+            if (cartItems.length > 0) {
+                userCartList.innerHTML = '';
+                cartItems.slice(0, 3).forEach(book => {
+                    const item = document.createElement('div');
+                    item.className = 'flex justify-between items-center p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700';
+                    item.innerHTML = `<span>${book.title}</span><span class="font-semibold text-emerald-600">Rs. ${book.price}</span>`;
+                    userCartList.appendChild(item);
+                });
+            } else {
+                noCartItemsMessage.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

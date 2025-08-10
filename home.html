@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookRecycle Nepal - Second-hand Book Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .category-btn.active {
+            background-color: #2D6A4F;
+            color: white;
+        }
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        .toast {
+            animation: slideIn 0.5s, fadeOut 0.5s 2.5s;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-book-open text-2xl text-emerald-800 dark:text-emerald-400"></i>
+                <a href="index.html" class="text-xl font-bold text-emerald-800 dark:text-white">BookRecycle Nepal</a>
+            </div>
+
+            <!-- Primary Navigation (Desktop) -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Home</a>
+                <a href="home.html" id="nav-dashboard-link" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition" style="display: none;">Dashboard</a>
+                <a href="Listing_page.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Listed Books</a>
+                <a href="sell_book.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Sell Book</a>
+            </div>
+
+            <!-- Action Icons (Desktop) -->
+            <div class="hidden md:flex items-center space-x-3">
+                <!-- Dark Mode Toggle -->
+                <button id="darkModeToggle" class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- Cart Icon -->
+                <a href="cart.html" class="relative p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+                </a>
+
+                <!-- Profile Dropdown -->
+                <div class="relative group">
+                    <button class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div id="profile-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform scale-95 group-hover:scale-100 border border-gray-200 dark:border-gray-700">
+                        <!-- Dynamic content is added here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 dark:text-gray-300">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+            <!-- Mobile menu content will be added by JavaScript -->
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gray-900 text-white">
+        <div class="absolute inset-0 hero-overlay">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+                 alt="Books on shelf" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 py-24 md:py-32 relative z-10">
+            <div class="max-w-2xl fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Recycle Books. Rebuild Futures.</h1>
+                <p class="text-xl md:text-2xl mb-8">Nepal's eco-friendly second-hand book marketplace.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="index.html#sell" class="px-6 py-3 bg-amber-400 hover:bg-amber-500 text-emerald-900 font-bold rounded-lg transition transform hover:scale-105">
+                        Sell Your Book
+                    </a>
+                    <a href="Listing_page.html" class="px-6 py-3 bg-transparent border-2 border-white hover:bg-white hover:text-emerald-900 font-bold rounded-lg transition transform hover:scale-105">
+                        Browse Listings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-emerald-800">Featured Books</h2>
+            <a href="Listing_page.html" class="text-emerald-800 font-medium hover:underline">View All →</a>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="mb-8 overflow-x-auto">
+            <div class="flex space-x-2 pb-2">
+                <button class="category-btn px-4 py-2 bg-gray-200 hover:bg-emerald-800 hover:text-white rounded-full text-sm font-medium transition whitespace-nowrap" data-category="all">All</button>
+                <button class="category-btn px-4 py-2 bg-gray-200 hover:bg-emerald-800 hover:text-white rounded-full text-sm font-medium transition whitespace-nowrap" data-category="see">SEE</button>
+                <button class="category-btn px-4 py-2 bg-gray-200 hover:bg-emerald-800 hover:text-white rounded-full text-sm font-medium transition whitespace-nowrap" data-category="science">+2 Science</button>
+                <button class="category-btn px-4 py-2 bg-gray-200 hover:bg-emerald-800 hover:text-white rounded-full text-sm font-medium transition whitespace-nowrap" data-category="management">Management</button>
+                <button class="category-btn px-4 py-2 bg-gray-200 hover:bg-emerald-800 hover:text-white rounded-full text-sm font-medium transition whitespace-nowrap" data-category="bachelors">Bachelors</button>
+                <button class="category-btn px-4 py-2 bg-gray-200 hover:bg-emerald-800 hover:text-white rounded-full text-sm font-medium transition whitespace-nowrap" data-category="literature">Literature</button>
+                <button class="category-btn px-4 py-2 bg-gray-200 hover:bg-emerald-800 hover:text-white rounded-full text-sm font-medium transition whitespace-nowrap" data-category="engineering">Engineering</button>
+                <button class="category-btn px-4 py-2 bg-gray-200 hover:bg-emerald-800 hover:text-white rounded-full text-sm font-medium transition whitespace-nowrap" data-category="medical">Medical</button>
+            </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="books-grid">
+            <!-- Book cards will be dynamically inserted by JS -->
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="bg-emerald-50 py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-emerald-800 mb-12">How BookRecycle Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-book text-2xl text-emerald-800"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-emerald-800">1. List Your Book</h3>
+                    <p class="text-gray-600">Snap a photo, add details, and set your price. It takes less than 2 minutes!</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check-circle text-2xl text-emerald-800"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-emerald-800">2. Get Verified</h3>
+                    <p class="text-gray-600">Our team reviews your listing to ensure quality and accuracy.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-rupee-sign text-2xl text-emerald-800"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-emerald-800">3. Get Paid</h3>
+                    <p class="text-gray-600">When your book sells, we handle payment and you get money in your account.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact / Stats Section -->
+    <section class="py-16 bg-emerald-800 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">Our Impact</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">10,000+</div>
+                    <p class="text-emerald-100">Books Recycled</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">4.9★</div>
+                    <p class="text-emerald-100">Average Rating</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">15,000+</div>
+                    <p class="text-emerald-100">Students Benefited</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-emerald-800 mb-12">What Our Users Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg shadow-sm transition">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Anjali Shrestha</h4>
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"I sold all my old engineering books through BookRecycle and made enough money to buy most of my new semester books. The process was so easy!"</p>
+                </div>
+                
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg shadow-sm transition">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Ramesh Karki</h4>
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Found the exact medical books I needed at half the bookstore price. The seller was in my city so I could pick them up the same day."</p>
+                </div>
+                
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg shadow-sm transition">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sita Gurung</h4>
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"As a teacher, I love being able to find quality used books for my classroom library. BookRecycle saves me so much money!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-emerald-800 mb-2">Stay Updated</h2>
+                <p class="text-gray-600 mb-6">Subscribe to get updates on new listings, discounts, and eco-friendly tips.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="px-6 py-3 bg-emerald-800 hover:bg-emerald-700 text-white font-bold rounded-lg transition">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-book-open text-2xl text-amber-400"></i>
+                        <span class="text-xl font-bold">BookRecycle Nepal</span>
+                    </div>
+                    <p class="text-emerald-100">Connecting book lovers across Nepal to recycle, reuse, and reduce waste.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="home.html" class="text-emerald-100 hover:text-white transition">Home</a></li>
+                        <li><a href="index.html#sell" class="text-emerald-100 hover:text-white transition">Sell a Book</a></li>
+                        <li><a href="Listing_page.html" class="text-emerald-100 hover:text-white transition">Browse Listings</a></li>
+                        <li><a href="#" class="text-emerald-100 hover:text-white transition">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-amber-400"></i>
+                            <span>Kathmandu, Nepal</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-amber-400"></i>
+                            <span>+977 9841XXXXXX</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-amber-400"></i>
+                            <span>info@bookrecycle.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-emerald-800 hover:bg-emerald-700 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-emerald-800 hover:bg-emerald-700 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-emerald-800 hover:bg-emerald-700 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-emerald-800 hover:bg-emerald-700 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-emerald-800 pt-6 text-center text-emerald-300">
+                <p>&copy; 2023 BookRecycle Nepal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts --><script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setupUniversalNavbar();
+        initializeUniversalEventListeners();
+        initializeBookGrid();
+    });
+
+    // --- UNIVERSAL NAVIGATION BAR LOGIC ---
+    function setupUniversalNavbar() {
+        function isUserLoggedIn() { return localStorage.getItem('isLoggedIn') === 'true'; }
+        const loggedIn = isUserLoggedIn();
+        const desktopDashboard = document.getElementById('nav-dashboard-link');
+        const profileDropdown = document.getElementById('profile-dropdown');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        let navLinksHTML;
+        let authLinksHTML;
+
+        if (loggedIn) {
+            desktopDashboard.style.display = 'block';
+            profileDropdown.innerHTML = `<a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">My Profile</a><a href="#" onclick="logout()" class="block px-4 py-2 text-sm text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700">Logout</a>`;
+            navLinksHTML = `<a href="index.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Home</a><a href="home.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Dashboard</a><a href="Listing_page.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Listed Books</a><a href="sell_book.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Sell Book</a>`;
+            authLinksHTML = `<div class="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><a href="profile.html" class="block py-2 text-gray-600 dark:text-gray-300">My Profile</a><a href="#" onclick="logout()" class="block py-2 text-red-500">Logout</a></div>`;
+        } else {
+            desktopDashboard.style.display = 'none';
+            profileDropdown.innerHTML = `<a href="login.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Login</a><a href="register.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Register</a>`;
+            navLinksHTML = `<a href="index.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Home</a><a href="Listing_page.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Listed Books</a><a href="sell_book.html" class="nav-link block py-2 text-gray-600 dark:text-gray-300">Sell Book</a>`;
+            authLinksHTML = `<div class="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><a href="login.html" class="block py-2 text-gray-600 dark:text-gray-300">Login</a><a href="register.html" class="block py-2 text-gray-600 dark:text-gray-300">Register</a></div>`;
+        }
+
+        if(mobileMenu) mobileMenu.innerHTML = `<div class="px-4 py-3 space-y-2">${navLinksHTML}${authLinksHTML}</div>`;
+        
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.getAttribute('href') === currentPage) { link.classList.add('active'); }
+        });
+        updateCartCounter();
+    }
+
+    function initializeUniversalEventListeners() {
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if(mobileMenuButton) mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        if (darkModeToggle) {
+            if (localStorage.getItem('darkMode') === 'enabled') document.documentElement.classList.add('dark');
+            darkModeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'enabled' : 'disabled');
+            });
+        }
+    }
+    
+    function logout() {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('bookCart');
+        window.location.href = 'login.html';
+    }
+
+    function getCart() { return JSON.parse(localStorage.getItem('bookCart')) || []; }
+    function updateCartCounter() {
+        const counter = document.getElementById('cart-counter');
+        if (counter) {
+            const cart = getCart();
+            counter.textContent = cart.length;
+            counter.style.display = cart.length > 0 ? 'flex' : 'none';
+        }
+    }
+    function addToCart(bookId) {
+        let cart = getCart();
+        if (cart.find(item => item.id === bookId)) { return; }
+        const bookToAdd = books.find(b => b.id === bookId);
+        if (bookToAdd) {
+            cart.push({ id: bookToAdd.id }); // Only store ID
+            localStorage.setItem('bookCart', JSON.stringify(cart));
+            updateCartCounter();
+        }
+    }
+
+    // --- PAGE-SPECIFIC LOGIC ---
+    const books = [
+        {
+            id: 1, title: "Concepts of Physics (Vol. 1 & 2)", author: "H.C. Verma", price: 350, condition: "Good", status: "Available", category: "science", stock: 2,
+            description: "The quintessential physics textbook for +2 and engineering entrance preparation. Known for its clear concepts and challenging problems.",
+            images: [
+                "https://5.imimg.com/data5/ANDROID/Default/2021/5/TB/KF/FI/64081808/1621056740586-jpg-1000x1000.jpg",
+                "https://5.imimg.com/data5/ANDROID/Default/2021/5/ER/XX/HS/64081808/product-1000x1000.jpg",
+                "https://5.imimg.com/data5/ANDROID/Default/2021/5/HB/GB/VN/64081808/product-1000x1000.jpg"
+            ]
+        },
+        {
+            id: 2, title: "A Textbook of Mathematics Grade 12", author: "Dr. R.S. Aggarwal", price: 450, condition: "Fine", status: "Available", category: "science", stock: 1,
+            description: "A comprehensive mathematics textbook for students in their final year of high school, covering calculus, algebra, and vectors.",
+            images: [
+                 "https://m.media-amazon.com/images/I/71AKOip5I4L._SY425_.jpg",
+                "https://m.media-amazon.com/images/I/71mWH86sDeL._SY425_.jpg",
+                "https://m.media-amazon.com/images/I/71xUSzBSH+L._SY425_.jpg"
+            ]
+        },
+        {
+            id: 3, title: "Business Studies Grade 11", author: "NEB Curriculum", price: 190, condition: "Good", status: "Available", category: "management", stock: 5,
+            description: "Official textbook for Grade 11 Business Studies as per the curriculum of the National Examinations Board (NEB) of Nepal.",
+            images: [
+                "https://cdn03.hamrobazaar.com/User/Posts/2023/07/30/88bec570-4bfc-b352-cdad-f45316aa2f26.webp?x-image-process=image/resize,m_lfit,h_500,w_500",
+                "https://cdn03.hamrobazaar.com/User/Posts/2023/07/30/aded369e-c698-cd9d-a607-5cf7396e7f76.webp?x-image-process=image/resize,m_lfit,h_500,w_500"
+            ]
+        },
+        {
+            id: 4, title: "Higher Engineering Mathematics", author: "B.S. Grewal", price: 450, condition: "Fine", status: "Available", category: "engineering", stock: 3,
+            description: "The definitive guide for undergraduate engineering students, covering all essential mathematical topics required for various engineering disciplines.",
+            images: [
+                "https://5.imimg.com/data5/SELLER/Default/2022/10/XR/HJ/VT/59907886/whatsapp-image-2022-10-03-at-13-32-36-1000x1000.jpeg",
+                "https://5.imimg.com/data5/SELLER/Default/2022/10/RP/BP/OX/59907886/whatsapp-image-2022-10-03-at-13-32-56-1000x1000.jpeg"
+            ]
+        },
+        {
+            id: 5, title: "Organic Chemistry", author: "Morrison & Boyd", price: 450, condition: "As New", status: "Available", category: "science", stock: 1,
+            description: "A classic and highly respected textbook for organic chemistry, known for its detailed mechanisms and logical approach to the subject.",
+            images: ["https://m.media-amazon.com/images/I/61rYrfXdLKL._SL1000_.jpg"]
+        },
+        {
+            id: 6, title: "BD Chaurasia's Human Anatomy", author: "B.D. Chaurasia", price: 600, condition: "As New", status: "Available", category: "medical", stock: 2,
+            description: "A cornerstone for medical students, this set provides a detailed and well-illustrated guide to human anatomy, region by region.",
+            images: ["https://www.clankart.com/user-uploads/advert/BD_chaurasia039s_human_anatomy_book_1_2_3_4_volume1729744165677.jpg"]
+        },
+        {
+            id: 7, title: "Fundamentals of Management", author: "Robbins & Coulter", price: 300, condition: "Good", status: "Sold", category: "management", stock: 0,
+            description: "An essential guide to the core concepts of management, covering planning, organizing, leading, and controlling in a modern context.",
+            images: ["https://m.media-amazon.com/images/I/61zpoYxV56L._SY385_.jpg", "https://m.media-amazon.com/images/I/81jCpPFWEiL._SY385_.jpg"]
+        },
+        {
+            id: 8, title: "To Kill a Mockingbird", author: "Harper Lee", price: 250, condition: "Good", status: "Available", category: "literature", stock: 1,
+            description: "A timeless classic of American literature, this Pulitzer Prize-winning novel explores profound themes of racial injustice, moral growth, and the loss of innocence.",
+            images: ["https://m.media-amazon.com/images/I/81a4kCNuH+L._AC_UF1000,1000_QL80_.jpg", "https://cdn.britannica.com/21/182021-050-666DB6B1/book-cover-To-Kill-a-Mockingbird-many-1961.jpg"]
+        },
+        {
+            id: 9, title: "The Alchemist", author: "Paulo Coelho", price: 150, condition: "Fine", status: "Available", category: "literature", stock: 4,
+            description: "An enchanting fable about following your dream, this story has inspired millions worldwide to listen to their hearts and pursue their destinies.",
+            images: ["https://pictures.abebooks.com/isbn/9780062315007-us.jpg"]
+        },
+        {
+            id: 10, title: "1984", author: "George Orwell", price: 230, condition: "Good", status: "Sold", category: "literature", stock: 0,
+            description: "George Orwell's dystopian masterpiece, a chilling vision of a totalitarian future where critical thought is suppressed and truth is manipulated.",
+            images: ["https://m.media-amazon.com/images/I/61NAx5pd6XL._SY522_.jpg", "https://m.media-amazon.com/images/I/51rIWdudtnL._SY522_.jpg"]
+        },
+        {
+            id: 11, title: "Karnali Blues", author: "Buddhisagar", price: 220, condition: "Fine", status: "Available", category: "literature", stock: 3,
+            description: "A celebrated Nepali novel that beautifully captures the story of a father and son against the backdrop of life in the Karnali region.",
+            images: ["https://choicemandu.com/image/cache/catalog/products/New%20International%20Book/karnali-blues-1000x1000.jpg"]
+        },
+        {
+            id: 12, title: "Atomic Habits", author: "James Clear", price: 150, condition: "As New", status: "Available", category: "self-help", stock: 1,
+            description: "A practical guide on how to build good habits and break bad ones, offering a framework for improving every day.",
+            images: ["https://m.media-amazon.com/images/I/81YkqyaFVEL._AC_UF1000,1000_QL80_.jpg"]
+        },
+        {
+            id: 13, title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", price: 60, condition: "Good", status: "Available", category: "self-help", stock: 6,
+            description: "A counterintuitive approach to living a good life, arguing that improving our lives hinges not on turning lemons into lemonade, but on learning to stomach lemons better.",
+            images: ["https://m.media-amazon.com/images/I/71t4GuxLCuL._AC_UF1000,1000_QL80_.jpg"]
+        },
+        {
+            id: 14, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", price: 70, condition: "Fine", status: "Available", category: "self-help", stock: 2,
+            description: "The classic personal finance book that challenges the way we think about money and investing, told through the lens of two fathers with different perspectives.",
+            images: ["https://m.media-amazon.com/images/I/81BE7eeKzAL._AC_UF1000,1000_QL80_.jpg"]
+        },
+        {
+            id: 15, title: "How to Win Friends and Influence People", author: "Dale Carnegie", price: 150, condition: "Good", status: "Sold", category: "self-help", stock: 0,
+            description: "A timeless bestseller packed with rock-solid advice that has carried thousands of now famous people up the ladder of success in their business and personal lives.",
+            images: ["https://media.licdn.com/dms/image/v2/D5622AQEWtpohLkmREQ/feedshare-shrink_800/feedshare-shrink_800/0/1731950191498?e=1756944000&v=beta&t=varBIsxonRgVwppUIUVHxgo9_QPBlXyiRFvfTKM4jJE", "https://images.squarespace-cdn.com/content/v1/5d8fc40ed3f19b71ebb703a6/36f9f079-4dec-4fc1-a853-63e553e72d97/How+to+Win+Friends+and+Influence+People+by+Dale+Carnegie.JPEG?format=750w"]
+        }
+    ];
+
+    function initializeBookGrid() {
+        const booksGrid = document.getElementById('books-grid');
+        if (!booksGrid) return;
+
+        function renderBooks(filteredBooks = books) {
+            booksGrid.innerHTML = '';
+            filteredBooks.forEach(book => {
+                const bookCardWrapper = document.createElement('div');
+                bookCardWrapper.className = 'book-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md flex flex-col transition-all duration-300';
+                bookCardWrapper.innerHTML = `
+                    <a href="product.html?id=${book.id}" class="flex flex-col flex-grow h-full">
+                        <div class="relative">
+                            <img src="${book.images[0]}" alt="${book.title}" class="w-full h-56 object-cover">
+                            <span class="absolute top-2 right-2 px-2 py-1 bg-gray-100 dark:bg-gray-700 text-xs font-semibold rounded-full">${book.condition}</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h3 class="font-bold text-lg mb-1 truncate dark:text-white">${book.title}</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">by ${book.author}</p>
+                            <div class="mt-auto pt-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-xl text-emerald-600 dark:text-emerald-400">Rs. ${book.price}</span>
+                                    <span class="text-sm font-bold ${book.stock > 0 ? 'text-green-500' : 'text-red-500'}">${book.stock > 0 ? 'In Stock' : 'Sold Out'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                `;
+                booksGrid.appendChild(bookCardWrapper);
+            });
+        }
+        renderBooks();
+    }
+</script>
+</body>
+</html>

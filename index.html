@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookRecycle Nepal - Buy and sell second-hand books in Nepal. Eco-friendly marketplace for affordable education.">
+    <meta property="og:title" content="BookRecycle Nepal - Second-hand Book Marketplace">
+    <meta property="og:description" content="Nepal's trusted platform for buying and selling used books at affordable prices.">
+    <meta property="og:type" content="website">
+    <title>BookRecycle Nepal | Second-hand Book Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+.dark-mode {
+    background-color: #1B1B1B;
+    color: #F0F3F2;
+}
+        .dark-mode .dark-bg {
+            background-color: #2D3748;
+        }
+        .dark-mode .dark-card {
+            background-color: #2D3748;
+            border-color: #4A5568;
+        }
+        .dark-mode .dark-text {
+            color: #F0F3F2;
+        }
+        .dark-mode .dark-border {
+            border-color: #39465c;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #2D6A4F, #40916C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .language-toggle {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .language-toggle.active {
+            background-color: #2D6A4F;
+            color: white;
+        }
+        .nav-link:hover {
+            color: #2D6A4F;
+        }
+        .dark-mode .nav-link:hover {
+            color: #F9C74F;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .search-suggestions {
+            display: none;
+        }
+        .search-bar:focus-within .search-suggestions {
+            display: block;
+        }
+        .condition-tooltip {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .condition-label:hover .condition-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        /* ADD THIS TO YOUR <STYLE> TAG */
+@keyframes float {
+    0% { transform: translateY(0px) rotate(var(--tw-rotate)); }
+    50% { transform: translateY(-20px) rotate(var(--tw-rotate)); }
+    100% { transform: translateY(0px) rotate(var(--tw-rotate)); }
+}
+.animate-float {
+    /* We use custom properties to preserve the initial rotation from Tailwind */
+    animation: float 6s ease-in-out infinite;
+}
+@keyframes blob {
+	0% { transform: translate(0px, 0px) scale(1); }
+	33% { transform: translate(30px, -50px) scale(1.1); }
+	66% { transform: translate(-20px, 20px) scale(0.9); }
+	100% { transform: translate(0px, 0px) scale(1); }
+}
+.animate-blob {
+    animation: blob 7s infinite;
+}
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <script>
+  window.chatbaseConfig = {
+    chatbotId: "hkqttx3pa4stutoqrn2r56oicrw9cknd",  // ✅ Your actual chatbot ID goes here
+  }
+</script>
+<script
+  src="https://www.chatbase.co/embed.min.js"
+  chatbotId="hkqttx3pa4stutoqrn2r56oicrw9cknd"
+  defer>
+</script>
+
+    <!-- UNIVERSAL NAVIGATION BAR (Use on ALL pages) -->
+<nav class="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-800">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-book-open text-2xl text-emerald-800 dark:text-emerald-400"></i>
+            <a href="index.html" class="text-xl font-bold text-emerald-800 dark:text-white">BookRecycle Nepal</a>
+        </div>
+
+        <!-- Primary Navigation (Desktop) -->
+        <div class="hidden md:flex items-center space-x-6">
+            <a href="index.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-800 dark:hover:text-emerald-400 transition">Home</a>
+            <!-- This Dashboard link will be hidden/shown by JavaScript -->
+            <a href="home.html" id="nav-dashboard-link" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-800 dark:hover:text-emerald-400 transition" style="display: none;">Dashboard</a>
+            <a href="Listing_page.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-800 dark:hover:text-emerald-400 transition">Listed Books</a>
+            <a href="sell_book.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-800 dark:hover:text-emerald-400 transition">Sell Book</a>
+        </div>
+
+        <!-- Action Icons (Desktop) -->
+        <div class="hidden md:flex items-center space-x-3">
+            <!-- Dark Mode Toggle -->
+            <button id="darkModeToggle" class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                <i class="fas fa-moon"></i>
+            </button>
+            
+            <!-- ================================== -->
+            <!-- ==   ADDED SHOPPING CART ICON   == -->
+            <!-- ================================== -->
+            <a href="cart.html" class="relative p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+            </a>
+
+            <!-- Profile Dropdown -->
+            <div class="relative group">
+                <button class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none">
+                    <i class="fas fa-user"></i>
+                </button>
+                <!-- Dropdown with improved transition for easier clicking -->
+                <div id="profile-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform scale-95 group-hover:scale-100 border border-gray-200 dark:border-gray-700">
+                    <!-- This content is dynamic -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-button" class="md:hidden text-gray-600 dark:text-gray-300">
+            <i class="fas fa-bars text-2xl"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- =================================================================== -->
+<!-- == NEW, MODERN HERO SECTION (REPLACE YOUR OLD ONE WITH THIS)     == -->
+<!-- =================================================================== -->
+<section id="home" class="relative bg-gray-900 text-white overflow-hidden">
+    <!-- Background Gradient and Glow -->
+    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 to-[#1e2a47]"></div>
+    <div class="absolute top-0 left-0 w-96 h-96 bg-emerald-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-blob"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-amber-400 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+
+    <div class="container relative z-10 mx-auto px-4 py-24 md:py-32 flex flex-col lg:flex-row items-center">
+        <!-- Left Side: Text Content -->
+        <div class="lg:w-1/2 text-center lg:text-left">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Give Your Books<br>a <span class="bg-gradient-to-r from-emerald-400 to-amber-300 bg-clip-text text-transparent">New Chapter.</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-8 text-gray-300 max-w-xl mx-auto lg:mx-0">
+                Nepal's premier marketplace for recycling knowledge. Buy affordable second-hand books or sell yours to a new generation of learners.
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="relative max-w-lg mx-auto lg:mx-0 mb-6">
+                <input type="text" placeholder="Find your next book by title or author..." class="w-full py-4 pl-5 pr-14 text-gray-900 rounded-full border-none focus:outline-none focus:ring-4 focus:ring-emerald-500 focus:ring-opacity-50 transition">
+                <button class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 rounded-full transition">
+                    <i class="fas fa-search text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- CTA Buttons -->
+            <div class="flex justify-center lg:justify-start items-center space-x-4">
+                <a href="sell_book.html" class="px-6 py-3 bg-amber-400 hover:bg-amber-500 text-emerald-900 font-bold rounded-full transition transform hover:scale-105 shadow-lg">
+                    Start Selling
+                </a>
+                <a href="#listings" class="px-6 py-3 text-white font-medium border-2 border-gray-500 hover:border-white hover:bg-white hover:text-gray-900 rounded-full transition">
+                    Browse Books
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Side: Floating Books Visual -->
+        <div class="hidden lg:block lg:w-1/2 h-96 relative mt-16 lg:mt-0">
+            <!-- Book 1 -->
+            <div class="animate-float absolute top-10 left-20 w-48 z-20" style="animation-delay: -1.5s;">
+                <img src="https://heritagebooks.com.np/wp-content/uploads/2023/07/A-Quick-Reference-Book-for-Civil-Engineering-Licensing-Examination-10000-MCQS-with-Hints-2.jpg" alt="Floating book cover" class="rounded-lg shadow-2xl -rotate-6">
+            </div>
+            <!-- Book 2 -->
+            <div class="animate-float absolute top-40 left-60 w-52 z-30">
+                <img src="https://ncert.nic.in/textbook/pdf/lebs1cc.jpg" alt="Floating book cover" class="rounded-lg shadow-2xl rotate-3">
+            </div>
+            <!-- Book 3 -->
+            <div class="animate-float absolute top-0 right-20 w-40 z-10" style="animation-delay: -3s;">
+                <img src="https://www.biblionepal.com/cdn/shop/files/9781847941831.jpg?v=1685521594&width=1200" alt="Floating book cover" class="rounded-lg shadow-2xl rotate-12">
+            </div>
+            <!-- Book 4 -->
+            <div class="animate-float absolute bottom-0 left-5 w-44 z-20" style="animation-delay: -0.5s;">
+                <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1505049943i/36215953.jpg" alt="Floating book cover" class="rounded-lg shadow-2xl -rotate-3">
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Search Bar -->
+   
+
+    <!-- Features Section -->
+    <section class="py-16 bg-gray-50 dark-mode bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 dark-text">Why Choose BookRecycle?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark-bg p-6 rounded-lg shadow-md text-center transition duration-300 hover:shadow-lg">
+                    <div class="w-16 h-16 bg-[#2D6A4F] text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 dark-text">Eco-Friendly</h3>
+                    <p class="text-gray-600 dark-mode:text-gray-300">
+                        Reduce paper waste by giving books a second life. Each recycled book saves approximately 2.5kg of CO2 emissions.
+                    </p>
+                </div>
+                
+                <div class="bg-white dark-bg p-6 rounded-lg shadow-md text-center transition duration-300 hover:shadow-lg">
+                    <div class="w-16 h-16 bg-[#40916C] text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-wallet text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 dark-text">Save Money</h3>
+                    <p class="text-gray-600 dark-mode:text-gray-300">
+                        Buy textbooks at 40-70% off retail prices. Earn cash from books you no longer need.
+                    </p>
+                </div>
+                
+                <div class="bg-white dark-bg p-6 rounded-lg shadow-md text-center transition duration-300 hover:shadow-lg">
+                    <div class="w-16 h-16 bg-[#F9C74F] text-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-truck text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 dark-text">Easy Pickup</h3>
+                    <p class="text-gray-600 dark-mode:text-gray-300">
+                        We arrange pickup from your location. Available in Kathmandu, Pokhara, and Biratnagar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books Section -->
+    <section id="listings" class="py-16 bg-white dark-bg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold dark-text">Featured Books</h2>
+                <a href="home.html" class="text-[#2D6A4F] hover:text-[#40916C] dark-mode:text-[#F9C74F] dark-mode:hover:text-[#F8B826] font-medium">
+                    View All <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Book Card 1 -->
+                <div class="book-card bg-white dark-card rounded-lg overflow-hidden shadow-md border dark-border transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             alt="Physics Textbook" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-[#F9C74F] text-gray-800 text-xs font-bold px-2 py-1 rounded">
+                            20% OFF
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1 dark-text">Physics for SEE</h3>
+                        <p class="text-gray-600 text-sm mb-2 dark-mode:text-gray-300">Author: Dr. Ramesh Poudel</p>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-1 dark-mode:text-gray-400">(12)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-[#2D6A4F] dark-mode:text-[#F9C74F]">Rs. 450</span>
+                            <span class="text-xs text-gray-500 line-through dark-mode:text-gray-400">Rs. 550</span>
+                        </div>
+                        <div class="mt-3 flex justify-between items-center">
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded dark-mode:bg-green-900 dark-mode:text-green-200">
+                                <i class="fas fa-map-marker-alt mr-1"></i> Kathmandu
+                            </span>
+                            <div class="condition-label relative">
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded dark-mode:bg-blue-900 dark-mode:text-blue-200 cursor-help">
+                                    Good Condition
+                                </span>
+                                <div class="condition-tooltip absolute bottom-full left-0 mb-2 w-64 bg-white dark-bg shadow-lg rounded p-3 text-sm z-10 border dark-border">
+                                    <h4 class="font-bold mb-1 dark-text">Good Condition</h4>
+                                    <p class="dark-text">Shows signs of wear but all pages intact. May have some highlighting or notes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book Card 2 -->
+                <div class="book-card bg-white dark-card rounded-lg overflow-hidden shadow-md border dark-border transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             alt="Mathematics Textbook" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1 dark-text">Mathematics +2 Science</h3>
+                        <p class="text-gray-600 text-sm mb-2 dark-mode:text-gray-300">Author: Prof. Hari Sharma</p>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-1 dark-mode:text-gray-400">(8)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-[#2D6A4F] dark-mode:text-[#F9C74F]">Rs. 600</span>
+                        </div>
+                        <div class="mt-3 flex justify-between items-center">
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded dark-mode:bg-green-900 dark-mode:text-green-200">
+                                <i class="fas fa-map-marker-alt mr-1"></i> Pokhara
+                            </span>
+                            <div class="condition-label relative">
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded dark-mode:bg-green-900 dark-mode:text-green-200 cursor-help">
+                                    Fine Condition
+                                </span>
+                                <div class="condition-tooltip absolute bottom-full left-0 mb-2 w-64 bg-white dark-bg shadow-lg rounded p-3 text-sm z-10 border dark-border">
+                                    <h4 class="font-bold mb-1 dark-text">Fine Condition</h4>
+                                    <p class="dark-text">Looks almost new with minimal wear. No markings or highlighting.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book Card 3 -->
+                <div class="book-card bg-white dark-card rounded-lg overflow-hidden shadow-md border dark-border transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             alt="Computer Science Textbook" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                            NEW
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1 dark-text">Computer Science BCA</h3>
+                        <p class="text-gray-600 text-sm mb-2 dark-mode:text-gray-300">Author: Dr. Anil K. Joshi</p>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-1 dark-mode:text-gray-400">(15)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-[#2D6A4F] dark-mode:text-[#F9C74F]">Rs. 800</span>
+                            <span class="text-xs text-gray-500 line-through dark-mode:text-gray-400">Rs. 1200</span>
+                        </div>
+                        <div class="mt-3 flex justify-between items-center">
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded dark-mode:bg-green-900 dark-mode:text-green-200">
+                                <i class="fas fa-map-marker-alt mr-1"></i> Lalitpur
+                            </span>
+                            <div class="condition-label relative">
+                                <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded dark-mode:bg-purple-900 dark-mode:text-purple-200 cursor-help">
+                                    As New
+                                </span>
+                                <div class="condition-tooltip absolute bottom-full left-0 mb-2 w-64 bg-white dark-bg shadow-lg rounded p-3 text-sm z-10 border dark-border">
+                                    <h4 class="font-bold mb-1 dark-text">As New Condition</h4>
+                                    <p class="dark-text">Looks brand new with no signs of use. No markings or highlighting.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book Card 4 -->
+                <div class="book-card bg-white dark-card rounded-lg overflow-hidden shadow-md border dark-border transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             alt="English Literature Book" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1 dark-text">English Literature BA</h3>
+                        <p class="text-gray-600 text-sm mb-2 dark-mode:text-gray-300">Author: William Shakespeare</p>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-1 dark-mode:text-gray-400">(6)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-[#2D6A4F] dark-mode:text-[#F9C74F]">Rs. 350</span>
+                        </div>
+                        <div class="mt-3 flex justify-between items-center">
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded dark-mode:bg-green-900 dark-mode:text-green-200">
+                                <i class="fas fa-map-marker-alt mr-1"></i> Bhaktapur
+                            </span>
+                            <div class="condition-label relative">
+                                <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded dark-mode:bg-yellow-900 dark-mode:text-yellow-200 cursor-help">
+                                    Fair Condition
+                                </span>
+                                <div class="condition-tooltip absolute bottom-full left-0 mb-2 w-64 bg-white dark-bg shadow-lg rounded p-3 text-sm z-10 border dark-border">
+                                    <h4 class="font-bold mb-1 dark-text">Fair Condition</h4>
+                                    <p class="dark-text">Shows considerable wear but still readable. May have some markings or highlighting.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-16 bg-gray-50 dark-mode bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 dark-text">How BookRecycle Works</h2>
+            
+            <div class="flex flex-col md:flex-row justify-center items-stretch space-y-8 md:space-y-0 md:space-x-8">
+                <!-- Step 1 -->
+                <div class="flex-1 bg-white dark-bg p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-[#2D6A4F] text-white rounded-full flex items-center justify-center mr-4">
+                            <span class="font-bold">1</span>
+                        </div>
+                        <h3 class="text-xl font-semibold dark-text">List Your Books</h3>
+                    </div>
+                    <p class="text-gray-600 dark-mode:text-gray-300 mb-4">
+                        Take photos of your books and fill in details like title, author, condition, and price.
+                    </p>
+                    <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         alt="Listing books" 
+                         class="w-full h-40 object-cover rounded">
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="flex-1 bg-white dark-bg p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-[#40916C] text-white rounded-full flex items-center justify-center mr-4">
+                            <span class="font-bold">2</span>
+                        </div>
+                        <h3 class="text-xl font-semibold dark-text">We Verify & Publish</h3>
+                    </div>
+                    <p class="text-gray-600 dark-mode:text-gray-300 mb-4">
+                        Our team reviews your listing to ensure accuracy. Once approved, your book goes live on our marketplace.
+                    </p>
+                    <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         alt="Verification process" 
+                         class="w-full h-40 object-cover rounded">
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="flex-1 bg-white dark-bg p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-[#F9C74F] text-gray-800 rounded-full flex items-center justify-center mr-4">
+                            <span class="font-bold">3</span>
+                        </div>
+                        <h3 class="text-xl font-semibold dark-text">Get Paid</h3>
+                    </div>
+                    <p class="text-gray-600 dark-mode:text-gray-300 mb-4">
+                        When your book sells, we arrange pickup and transfer payment to your account within 24 hours.
+                    </p>
+                    <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         alt="Payment process" 
+                         class="w-full h-40 object-cover rounded">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="sell_book.html" class="bg-[#2D6A4F] hover:bg-[#40916C] text-white font-medium py-3 px-8 rounded-lg inline-block transition duration-300">
+                    Start Selling Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white dark-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 dark-text">What Our Users Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 dark-mode bg-gray-800 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" 
+                             alt="User testimonial" 
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold dark-text">Anita Shrestha</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark-mode:text-gray-300 italic">
+                        "I sold all my +2 books through BookRecycle and made enough money to buy my college textbooks. The pickup service was so convenient!"
+                    </p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 dark-mode bg-gray-800 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" 
+                             alt="User testimonial" 
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold dark-text">Rajesh Gurung</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark-mode:text-gray-300 italic">
+                        "Found the perfect engineering textbook at half the price. The condition was exactly as described. Will definitely buy again!"
+                    </p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 dark-mode bg-gray-800 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" 
+                             alt="User testimonial" 
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold dark-text">Sita Tamang</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark-mode:text-gray-300 italic">
+                        "As a teacher, I love being able to buy quality used books for my classroom library. The selection is great and prices are fair."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sell Books CTA Section -->
+    <section id="sell" class="py-16 bg-[#2D6A4F] text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Sell Your Books?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">
+                Turn your old books into cash while helping others get affordable education. It's quick, easy, and eco-friendly!
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+                <a href="Listing_page.html" class="bg-white hover:bg-gray-100 text-[#2D6A4F] font-medium py-3 px-8 rounded-lg transition duration-300">
+                    List Books Now
+                </a>
+                <a href="#" class="bg-transparent hover:bg-[#40916C] border border-white text-white font-medium py-3 px-8 rounded-lg transition duration-300">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 bg-gray-50 dark-mode bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl font-bold mb-6 dark-text">About BookRecycle Nepal</h2>
+                    <p class="text-gray-600 dark-mode:text-gray-300 mb-4">
+                        Founded in 2025, BookRecycle Nepal is on a mission to make education more affordable while reducing paper waste. We believe every book deserves a second chance to educate and inspire.
+                    </p>
+                    <p class="text-gray-600 dark-mode:text-gray-300 mb-6">
+                        Our platform connects students, teachers, and book lovers across Nepal, creating a sustainable cycle of knowledge sharing. We've helped over 5,000 users buy and sell books, saving an estimated 12,500kg of CO2 emissions.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#2D6A4F] dark-mode:text-[#F9C74F]">5,000+</div>
+                            <div class="text-gray-600 dark-mode:text-gray-300">Happy Users</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#2D6A4F] dark-mode:text-[#F9C74F]">12K+</div>
+                            <div class="text-gray-600 dark-mode:text-gray-300">Books Recycled</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#2D6A4F] dark-mode:text-[#F9C74F]">4.8/5</div>
+                            <div class="text-gray-600 dark-mode:text-gray-300">Average Rating</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         alt="Team photo" 
+                         class="rounded-lg shadow-xl w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white dark-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 dark-text">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- FAQ Item 1 -->
+                <div class="mb-4 border-b dark-border">
+                    <button class="faq-question flex justify-between items-center w-full py-4 text-left font-medium dark-text">
+                        <span>How do I sell my books on BookRecycle?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden pb-4 text-gray-600 dark-mode:text-gray-300">
+                        Selling is easy! Just create an account, click "Sell Books", fill in the details about your book (title, author, condition, price), and upload photos. Once approved, your listing will go live. When someone buys your book, we'll notify you to arrange pickup.
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="mb-4 border-b dark-border">
+                    <button class="faq-question flex justify-between items-center w-full py-4 text-left font-medium dark-text">
+                        <span>What condition should my books be in to sell?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden pb-4 text-gray-600 dark-mode:text-gray-300">
+                        We accept books in all conditions except those with missing pages or water damage. Books are graded as "As New", "Fine", "Good", "Fair", or "Poor". The better the condition, the higher price you can ask. Even well-used textbooks can sell if the content is still usable.
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="mb-4 border-b dark-border">
+                    <button class="faq-question flex justify-between items-center w-full py-4 text-left font-medium dark-text">
+                        <span>How is the price determined for my books?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden pb-4 text-gray-600 dark-mode:text-gray-300">
+                        You set your own price, but we provide suggested price ranges based on the book's condition, edition, and current demand. Generally, used books sell for 40-70% of the original price. Rare or out-of-print books may sell for more.
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="mb-4 border-b dark-border">
+                    <button class="faq-question flex justify-between items-center w-full py-4 text-left font-medium dark-text">
+                        <span>What payment methods do you accept?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden pb-4 text-gray-600 dark-mode:text-gray-300">
+                        Buyers can pay via Khalti, eSewa, Fonepay, or cash on delivery. Sellers receive payment via bank transfer or mobile wallet within 24 hours after the buyer confirms receipt of the book.
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="mb-4 border-b dark-border">
+                    <button class="faq-question flex justify-between items-center w-full py-4 text-left font-medium dark-text">
+                        <span>Do you offer pickup service outside Kathmandu Valley?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden pb-4 text-gray-600 dark-mode:text-gray-300">
+                        Currently, we offer scheduled pickup services in Kathmandu, Lalitpur, Bhaktapur, Pokhara, and Biratnagar. For other locations, sellers can arrange to ship books to us (shipping cost will be deducted from the sale price) or buyers can arrange their own pickup.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50 dark-mode bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 dark-text">Contact Us</h2>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h3 class="text-xl font-semibold mb-4 dark-text">Get in Touch</h3>
+                    <p class="text-gray-600 dark-mode:text-gray-300 mb-6">
+                        Have questions or feedback? We'd love to hear from you! Reach out via phone, email, or visit our office during business hours.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-[#2D6A4F] text-white p-2 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium dark-text">Address</h4>
+                                <p class="text-gray-600 dark-mode:text-gray-300">
+                                    Bhaktapur, Lalitpur<br>
+                                    Kathmandu, Nepal
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-[#40916C] text-white p-2 rounded-full mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium dark-text">Phone</h4>
+                                <p class="text-gray-600 dark-mode:text-gray-300">
+                                    +977 9840923251<br>
+                                    +977 01-5502345
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-[#F9C74F] text-gray-800 p-2 rounded-full mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium dark-text">Email</h4>
+                                <p class="text-gray-600 dark-mode:text-gray-300">
+                                    info@bookrecyclenepal.com<br>
+                                    support@bookrecyclenepal.com
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-[#2D6A4F] text-white p-2 rounded-full mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium dark-text">Hours</h4>
+                                <p class="text-gray-600 dark-mode:text-gray-300">
+                                    Sunday-Friday: 9AM - 6PM<br>
+                                    Saturday: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-medium mb-3 dark-text">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-[#4267B2] text-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-[#1DA1F2] text-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-[#E1306C] text-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-[#0077B5] text-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-white dark-card p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-6 dark-text">Send Us a Message</h3>
+                        <form>
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 dark-mode:text-gray-300 mb-2">Your Name</label>
+                                <input type="text" id="name" 
+                                       class="w-full px-4 py-2 border dark-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2D6A4F] dark-mode:bg-gray-700 dark-mode:text-white">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 dark-mode:text-gray-300 mb-2">Email Address</label>
+                                <input type="email" id="email" 
+                                       class="w-full px-4 py-2 border dark-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2D6A4F] dark-mode:bg-gray-700 dark-mode:text-white">
+                            </div>
+                            <div class="mb-4">
+                                <label for="subject" class="block text-gray-700 dark-mode:text-gray-300 mb-2">Subject</label>
+                                <input type="text" id="subject" 
+                                       class="w-full px-4 py-2 border dark-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2D6A4F] dark-mode:bg-gray-700 dark-mode:text-white">
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 dark-mode:text-gray-300 mb-2">Message</label>
+                                <textarea id="message" rows="4" 
+                                          class="w-full px-4 py-2 border dark-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2D6A4F] dark-mode:bg-gray-700 dark-mode:text-white"></textarea>
+                            </div>
+                            <button type="submit" 
+                                    class="w-full bg-[#2D6A4F] hover:bg-[#40916C] text-white font-medium py-3 px-6 rounded-lg transition duration-300">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="bg-white dark-bg">
+        <div class="container mx-auto px-4">
+            <div class="rounded-lg overflow-hidden shadow-lg border dark-border">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.456206031884!2d85.30866031506203!3d27.70359998279391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64b5f13e1%3A0x28b2d0eacda46b98!2sPulchowk%2C%20Lalitpur%2044600!5e0!3m2!1sen!2snp!4v1629876543217!5m2!1sen!2snp" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        class="dark-mode:grayscale dark-mode:opacity-80"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-[#F9C74F] text-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">
+                Subscribe to our newsletter for the latest book arrivals, promotions, and eco-friendly tips.
+            </p>
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Your email address" 
+                       class="flex-grow px-4 py-3 rounded-l-lg focus:outline-none">
+                <button class="bg-[#2D6A4F] hover:bg-[#40916C] text-white font-medium px-6 rounded-r-lg transition duration-300">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">BookRecycle Nepal</h3>
+                    <p class="text-gray-400 mb-4">
+                        Nepal's trusted marketplace for buying and selling second-hand books. Affordable education while saving the environment.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Browse Books</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Sell Books</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">School Level</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">+2 Science</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">+2 Management</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Bachelor's Degree</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Master's Degree</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Help & Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Return Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">
+                    &copy; 2023 BookRecycle Nepal. All rights reserved.
+                </p>
+                <div class="flex space-x-6">
+                    <img src="https://khaltibyime.khalti.com/wp-content/uploads/2025/07/cropped-Logo-for-Blog-1024x522.png" alt="Khalti" class="h-8">
+                    <img src="https://media.licdn.com/dms/image/sync/v2/D4D27AQG8vY0HJvndiA/articleshare-shrink_800/articleshare-shrink_800/0/1734856652596?e=2147483647&v=beta&t=Bv2nRIjUfQqm01SIrVrfe4kBIeZLA-FAAf4RgwbKpMg" alt="eSewa" class="h-8">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAq-YwrsBtGhl1N7rWNioVH5py-aT_n8kZIg&s" alt="Fonepay" class="h-8">
+                    <img src="https://cdn-icons-png.freepik.com/512/9198/9198192.png" alt="COD" class="h-8">
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Sample book data
+       const books = [
+    {
+        id: 1,
+        title: "Principles of Physics",
+        author: "H.C. Verma",
+        price: 1200,
+        condition: "Good",
+        status: "Available",
+        category: "science",
+        description: "Concepts of Physics is a comprehensive book covering the fundamental principles of physics, ideal for high school (10+2) and early university students. It is renowned for its clear, concise explanations and a vast collection of challenging problems that build a strong conceptual foundation.",
+        images: [
+            "https://m.media-amazon.com/images/I/515jA9u1EaL._SY425_.jpg",
+            "https://rukminim1.flixcart.com/image/1408/1408/book/2/7/5/concepts-of-physics-volume-1-original-imadxp5fkxpwjsxx.jpeg?q=90",
+            "https://www.bookbins.in/wp-content/uploads/2022/11/Concepts-Of-Physics-By-H-C-Verma-VOL-2-Buy-Online-Bookbins.jpeg"
+        ]
+    },
+    {
+        id: 2,
+        title: "Business Studies Grade 11",
+        author: "NEB",
+        price: 800,
+        condition: "Fine",
+        status: "Available",
+        category: "see",
+        description: "Official textbook for Grade 11 Business Studies as per the curriculum of the National Examinations Board (NEB) of Nepal.",
+        images: [
+            "https://pictures.hamrostyle.com/HSA-Books-NEB-Grade-XI-Business-Studies-1.jpg"
+        ]
+    },
+    {
+        id: 3,
+        title: "Organic Chemistry",
+        author: "Morrison & Boyd",
+        price: 1500,
+        condition: "As New",
+        status: "Available",
+        category: "science",
+        description: "A classic textbook for organic chemistry, widely used by students for its detailed and logical approach to the subject.",
+        images: [
+            "https://5.imimg.com/data5/SELLER/Default/2021/4/MI/SE/OF/21172151/morrison-and-boyd-organic-chemistry-book.jpg"
+        ]
+    },
+    {
+        id: 4,
+        title: "Fundamentals of Management",
+        author: "Robbins & Coulter",
+        price: 1000,
+        condition: "Good",
+        status: "Sold",
+        category: "management",
+        description: "An essential guide to the core concepts of management, covering planning, organizing, leading, and controlling.",
+        images: [
+            "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1429599793l/25413346.jpg"
+        ]
+    },
+    {
+        id: 5,
+        title: "Engineering Mathematics",
+        author: "B.S. Grewal",
+        price: 1800,
+        condition: "Fine",
+        status: "Available",
+        category: "engineering",
+        description: "A comprehensive textbook for undergraduate students of engineering, covering all the essential topics in mathematics.",
+        images: [
+            "https://rukminim2.flixcart.com/image/850/1000/kltryv40/book/9/g/v/higher-engineering-mathematics-original-imagyv75gqg3czg9.jpeg?q=90&crop=false"
+        ]
+    },
+    {
+        id: 6,
+        title: "Human Anatomy",
+        author: "BD Chaurasia",
+        price: 2500,
+        condition: "As New",
+        status: "Available",
+        category: "medical",
+        description: "A detailed and well-illustrated textbook of human anatomy, essential for medical and dental students.",
+        images: [
+            "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1394273822l/21410756.jpg"
+        ]
+    },
+    {
+        id: 7,
+        title: "To Kill a Mockingbird",
+        author: "Harper Lee",
+        price: 600,
+        condition: "Good",
+        status: "Available",
+        category: "literature",
+        description: "A timeless classic of American literature, this Pulitzer Prize-winning novel explores profound themes of racial injustice, moral growth, and the loss of innocence in the American South during the 1930s. Told through the eyes of a young girl, Scout Finch, it's a powerful and moving story that has captivated readers for generations.",
+        images: [
+            "https://m.media-amazon.com/images/I/81a4kCNuH+L._AC_UF1000,1000_QL80_.jpg",
+            "https://cdn.britannica.com/21/182021-050-666DB6B1/book-cover-To-Kill-a-Mockingbird-many-1961.jpg",
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/To_Kill_a_Mockingbird_%28first_edition_cover%29.jpg/1200px-To_Kill_a_Mockingbird_%28first_edition_cover%29.jpg",
+            "https://images.squarespace-cdn.com/content/v1/574dd6b0c2ea51e127200544/1628087961159-073335FYN2EM403I318M/To-Kill-A-Mockingbird-Book.jpg"
+        ]
+    },
+    {
+        id: 8,
+        title: "Computer Science Grade 12",
+        author: "NEB",
+        price: 900,
+        condition: "Fine",
+        status: "Coming Soon",
+        category: "see",
+        description: "The official textbook for Grade 12 Computer Science as per the NEB curriculum, covering key programming and theoretical concepts.",
+        images: [
+            "https://pragpublication.com/wp-content/uploads/2023/12/Prag-Computer-Science-Grade-12-NEB-Board-Exam-Solution.webp"
+        ]
+    },
+    {
+        id: 9,
+        title: "Microeconomics",
+        author: "Pindyck & Rubinfeld",
+        price: 1100,
+        condition: "Good",
+        status: "Available",
+        category: "bachelors",
+        description: "A leading textbook in microeconomics, known for its clear and accessible presentation of economic theory.",
+        images: [
+            "https://images-na.ssl-images-amazon.com/images/I/41A+iG+1KXL._SX384_BO1,204,203,200_.jpg"
+        ]
+    },
+    {
+        id: 10,
+        title: "Advanced Accounting",
+        author: "Gupta & Radhaswamy",
+        price: 1300,
+        condition: "As New",
+        status: "Available",
+        category: "bachelors",
+        description: "A comprehensive guide to advanced accounting principles, suitable for students and professionals.",
+        images: [
+            "https://m.media-amazon.com/images/I/81xHntD62oL._AC_UF1000,1000_QL80_.jpg"
+        ]
+    },
+    {
+        id: 11,
+        title: "1984",
+        author: "George Orwell",
+        price: 500,
+        condition: "Good",
+        status: "Sold",
+        category: "literature",
+        description: "George Orwell's dystopian masterpiece, a chilling vision of a totalitarian future where critical thought is suppressed.",
+        images: [
+            "https://m.media-amazon.com/images/I/71rpa1-hAwL._AC_UF1000,1000_QL80_.jpg"
+        ]
+    },
+    {
+        id: 12,
+        title: "Pathology",
+        author: "Harsh Mohan",
+        price: 2000,
+        condition: "Fine",
+        status: "Available",
+        category: "medical",
+        description: "A comprehensive and student-friendly textbook of pathology, widely used in medical schools.",
+        images: [
+            "https://m.media-amazon.com/images/I/5112DVI64gL._SY425_.jpg"
+        ]
+    }
+];
+
+        // Function to render books
+        function renderBooks(filteredBooks = books) {
+            const booksGrid = document.getElementById('books-grid');
+            booksGrid.innerHTML = '';
+            
+            filteredBooks.forEach(book => {
+                let statusColor = 'bg-green-100 text-green-800';
+                if (book.status === 'Sold') statusColor = 'bg-red-100 text-red-800';
+                if (book.status === 'Coming Soon') statusColor = 'bg-blue-100 text-blue-800';
+                
+                let conditionColor = 'bg-gray-100 text-gray-800';
+                if (book.condition === 'As New') conditionColor = 'bg-emerald-100 text-emerald-800';
+                if (book.condition === 'Fine') conditionColor = 'bg-amber-100 text-amber-800';
+                
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition duration-300';
+                bookCard.innerHTML = `
+                    <div class="relative">
+                        <img src="${book.image}" alt="${book.title}" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 right-2 px-2 py-1 ${statusColor} text-xs font-semibold rounded-full">${book.status}</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1 text-gray-800 truncate">${book.title}</h3>
+                        <p class="text-gray-600 text-sm mb-2">${book.author}</p>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-bold text-emerald-800">Rs. ${book.price}</span>
+                            <span class="px-2 py-1 ${conditionColor} text-xs font-semibold rounded-full">${book.condition}</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-1"></i>
+                            <span>${book.location}</span>
+                        </div>
+                    </div>
+                `;
+                booksGrid.appendChild(bookCard);
+            });
+        }
+
+        // Filter books by category
+        function filterBooks(category) {
+            if (category === 'all') {
+                renderBooks();
+                return;
+            }
+            
+            const filteredBooks = books.filter(book => book.category === category);
+            renderBooks(filteredBooks);
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Category filter buttons
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active', 'text-white');
+                    btn.classList.add('bg-gray-200', 'hover:bg-emerald-800', 'hover:text-white');
+                });
+                
+                // Add active class to clicked button
+                this.classList.remove('bg-gray-200', 'hover:bg-emerald-800', 'hover:text-white');
+                this.classList.add('active', 'text-white');
+                
+                // Filter books
+                filterBooks(this.dataset.category);
+            });
+        });
+
+        // -----------------------------------------------------------------
+        // Navigation Bar Dynamic Logic
+        // -----------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', function() {
+            //  Utility to check if user is logged in.  REPLACE THIS with your actual method.
+            function isUserLoggedIn() {
+                return localStorage.getItem('isLoggedIn') === 'true'; //Example using localstorage.
+                // Replace with your actual authentication check (e.g., check a cookie, token)
+            }
+
+            // Get the elements that need to be modified
+            const dashboardLink = document.getElementById('nav-dashboard-link');
+            const profileDropdown = document.getElementById('profile-dropdown');
+
+            // --- LOGGED IN -  Dashboard, Profile, Logout---
+            if (isUserLoggedIn()) {
+                // Show Dashboard link
+                dashboardLink.style.display = 'inline';
+
+                // Set profile dropdown for logged-in user
+                profileDropdown.innerHTML = `
+                    <a href="profile.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">My Profile</a>
+                    <a href="my_listings.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">My Listings</a>
+                    <a href="#" onclick="logout()" class="block px-4 py-2 text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700">Logout</a>
+                `;
+            } else {
+                // --- LOGGED OUT -  Login, Register ---
+                // Hide Dashboard link (already set)
+                dashboardLink.style.display = 'none';
+                // Set profile dropdown for logged-out visitor
+                profileDropdown.innerHTML = `
+                    <a href="login.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Login</a>
+                    <a href="register.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Register</a>
+                `;
+            }
+
+
+            // Add active state to the current page's link
+            const currentPage = window.location.pathname.split('/').pop(); // e.g., "index.html"
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('text-emerald-800', 'dark:text-emerald-400', 'font-medium', 'border-b-2', 'border-emerald-800', 'dark:border-emerald-400');
+                    link.classList.remove('text-gray-600', 'dark:text-gray-300');
+                }
+            });
+
+            // Initialize the rest of the page
+            renderBooks();
+
+            // Add animation delays
+            document.querySelectorAll('.fade-in').forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Dummy logout function (for demo - Replace with your actual logout)
+        function logout() {
+            localStorage.removeItem('isLoggedIn'); // Clear the login flag
+            window.location.href = 'index.html'; // Redirect to the home page
+        }
+    </script>
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-[#2D6A4F] text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ========================================================= -->
+<!-- == SCRIPT 1: YOUR COMPLETE WEBSITE LOGIC               == -->
+<!-- ========================================================= -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // This function runs once the entire page is loaded
+        initializeEventListeners();
+    });
+
+    // This function sets up all the interactive parts of your page
+    function initializeEventListeners() {
+        
+        // --- Dark Mode Toggle ---
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        if (darkModeToggle) {
+            // Check for saved preference on page load
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+            }
+            // Add click event
+            darkModeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                // Save the user's preference
+                localStorage.setItem('darkMode', document.body.classList.contains('dark-mode') ? 'enabled' : 'disabled');
+            });
+        }
+        
+        // --- Language Toggle ---
+        const englishBtn = document.getElementById('englishBtn');
+        const nepaliBtn = document.getElementById('nepaliBtn');
+        if (englishBtn && nepaliBtn) {
+            englishBtn.addEventListener('click', () => {
+                englishBtn.classList.add('active');
+                nepaliBtn.classList.remove('active');
+                console.log('Switched to English');
+            });
+            nepaliBtn.addEventListener('click', () => {
+                nepaliBtn.classList.add('active');
+                englishBtn.classList.remove('active');
+                console.log('Switched to Nepali');
+            });
+        }
+        
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // --- FAQ Accordion ---
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        if (faqQuestions.length > 0) {
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const icon = question.querySelector('i');
+                    const isHidden = answer.classList.contains('hidden');
+                    
+                    // Close all other answers first
+                    faqQuestions.forEach(otherQuestion => {
+                        if (otherQuestion !== question) {
+                            otherQuestion.nextElementSibling.classList.add('hidden');
+                            otherQuestion.querySelector('i').classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Toggle the clicked answer
+                    if (isHidden) {
+                        answer.classList.remove('hidden');
+                        icon.classList.add('rotate-180');
+                    } else {
+                        answer.classList.add('hidden');
+                        icon.classList.remove('rotate-180');
+                    }
+                });
+            });
+        }
+        
+        // --- Back to Top Button ---
+        const backToTopBtn = document.getElementById('backToTop');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.remove('opacity-0', 'invisible');
+                    backToTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopBtn.classList.remove('opacity-100', 'visible');
+                    backToTopBtn.classList.add('opacity-0', 'invisible');
+                }
+            });
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+        
+        // --- Smooth scrolling for anchor links ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.length > 1) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                        // Close mobile menu if open and user clicks a link
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                }
+            });
+        });
+        
+        // --- Search bar focus effect ---
+        const searchBar = document.querySelector('.search-bar');
+        if (searchBar) {
+            const searchInput = searchBar.querySelector('input');
+            if (searchInput) {
+                searchInput.addEventListener('focus', () => {
+                    searchBar.classList.add('search-active');
+                });
+                searchInput.addEventListener('blur', () => {
+                    setTimeout(() => {
+                        searchBar.classList.remove('search-active');
+                    }, 200);
+                });
+            }
+        }
+    }
+</script>
+
+<!-- ========================================================= -->
+<!-- == SCRIPT 2: CHATBASE CHATBOT EMBED (DO NOT CHANGE)    == -->
+<!-- ========================================================= -->
+<script>
+    (function(){
+      if (!window.chatbase || window.chatbase("getState") !== "initialized") {
+        window.chatbase = (...arguments) => {
+          if (!window.chatbase.q) {
+            window.chatbase.q = [];
+          }
+          window.chatbase.q.push(arguments);
+        };
+        window.chatbase = new Proxy(window.chatbase, {
+          get(target, prop) {
+            if (prop === "q") {
+              return target.q;
+            }
+            return (...args) => target(prop, ...args);
+          },
+        });
+      }
+      const onLoad = function () {
+        const script = document.createElement("script");
+        script.src = "https://www.chatbase.co/embed.min.js";
+        script.id = "S7VvAS4Hb7M90VrT1X_zt"; // <-- your chatbot ID
+        script.domain = "www.chatbase.co";
+        document.body.appendChild(script);
+      };
+      if (document.readyState === "complete") {
+        onLoad();
+      } else {
+        window.addEventListener("load", onLoad);
+      }
+    })();
+  </script>
+</body>
+</html>

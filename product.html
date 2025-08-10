@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" class=""> <!-- The 'dark' class will be added here by JS -->
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Product Details | BookRecycle Nepal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .nav-link.active { color: #059669; font-weight: 600; border-bottom: 2px solid #059669; }
+        .dark .nav-link.active { color: #34D399; border-bottom-color: #34D399; }
+        .thumbnail {
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .thumbnail.active, .thumbnail:hover {
+            border-color: #10B981; /* emerald-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+
+    <!-- UNIVERSAL NAVIGATION BAR -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-book-open text-2xl text-emerald-800 dark:text-emerald-400"></i>
+                <a href="index.html" class="text-xl font-bold text-emerald-800 dark:text-white">BookRecycle Nepal</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Home</a>
+                <a href="home.html" id="nav-dashboard-link" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition" style="display: none;">Dashboard</a>
+                <a href="Listing_page.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Listed Books</a>
+                <a href="sell_book.html" class="nav-link py-2 text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Sell Book</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-3">
+                <button id="darkModeToggle" class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i class="fas fa-moon"></i></button>
+                <a href="cart.html" class="relative p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+                </a>
+                <div class="relative group">
+                    <button class="p-2 h-10 w-10 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none"><i class="fas fa-user"></i></button>
+                    <div id="profile-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform scale-95 group-hover:scale-100 border border-gray-200 dark:border-gray-700">
+                        <!-- Dynamic Content -->
+                    </div>
+                </div>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 dark:text-gray-300"><i class="fas fa-bars text-2xl"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+            <!-- Mobile Menu Content -->
+        </div>
+    </nav>
+
+    <!-- Main Content: Product Details -->
+    <main class="container mx-auto px-4 py-12">
+        <div id="product-content" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            <!-- Image Gallery -->
+            <div>
+                <img id="main-product-image" src="https://via.placeholder.com/600x800.png?text=Loading..." alt="Main book cover" class="w-full h-auto max-h-[500px] object-contain rounded-lg shadow-md mb-4">
+                <div id="thumbnail-gallery" class="flex space-x-2 justify-center">
+                    <!-- Thumbnails will be generated here -->
+                </div>
+            </div>
+
+            <!-- Product Information -->
+            <div class="flex flex-col">
+                <h1 id="product-title" class="text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white">Loading...</h1>
+                <p id="product-author" class="text-lg text-gray-500 dark:text-gray-400 mt-1"></p>
+                <div class="my-4">
+                    <span id="product-price" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400"></span>
+                </div>
+                <div class="flex items-center space-x-4 text-sm mb-4">
+                    <span id="product-condition" class="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full"></span>
+                    <span id="product-status" class="px-3 py-1 rounded-full"></span>
+                </div>
+                <p id="product-description" class="text-gray-600 dark:text-gray-300 leading-relaxed flex-grow"></p>
+                <div class="mt-6">
+                    <button id="add-to-cart-button" data-book-id="" class="w-full py-3 px-6 text-white font-bold rounded-lg transition duration-300"></button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="product-not-found" class="hidden text-center py-20">
+             <h2 class="text-2xl font-semibold dark:text-white">Book Not Found</h2>
+             <p class="text-gray-500 dark:text-gray-400 mt-2">Sorry, we couldn't find the book you're looking for.</p>
+             <a href="index.html" class="mt-6 inline-block px-6 py-3 bg-amber-400 hover:bg-amber-500 text-emerald-900 font-bold rounded-lg transition">Back to Home</a>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-emerald-900 text-white pt-12 pb-6 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2025 BookRecycle Nepal. All rights reserved.</p>
+       </div>
+    </footer>
+
+    <!-- Universal Script with Page-Specific Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupUniversalNavbar();
+            initializeUniversalEventListeners();
+            initializeProductPage();
+        });
+        
+        // --- UNIVERSAL NAVIGATION BAR LOGIC ---
+        function setupUniversalNavbar() {
+            function isUserLoggedIn() { return localStorage.getItem('isLoggedIn') === 'true'; }
+            const loggedIn = isUserLoggedIn();
+            const desktopDashboard = document.getElementById('nav-dashboard-link');
+            const profileDropdown = document.getElementById('profile-dropdown');
+            if (loggedIn) {
+                desktopDashboard.style.display = 'block';
+                profileDropdown.innerHTML = `<a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">My Profile</a><a href="#" onclick="logout()" class="block px-4 py-2 text-sm text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700">Logout</a>`;
+            } else {
+                desktopDashboard.style.display = 'none';
+                profileDropdown.innerHTML = `<a href="login.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Login</a><a href="register.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Register</a>`;
+            }
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) { link.classList.add('active'); }
+            });
+            updateCartCounter();
+        }
+
+        // --- UNIVERSAL EVENT LISTENERS ---
+        function initializeUniversalEventListeners() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenuButton) mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) {
+                if (localStorage.getItem('darkMode') === 'enabled') document.documentElement.classList.add('dark');
+                darkModeToggle.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'enabled' : 'disabled');
+                });
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('bookCart');
+            window.location.href = 'login.html';
+        }
+
+        // --- UNIVERSAL CART LOGIC ---
+        function getCart() { return JSON.parse(localStorage.getItem('bookCart')) || []; }
+
+        function updateCartCounter() {
+            const cart = getCart();
+            const counter = document.getElementById('cart-counter');
+            if (counter) {
+                counter.textContent = cart.length;
+                counter.style.display = cart.length > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function addToCart(bookId) {
+            let cart = getCart();
+            if (cart.find(item => item.id === bookId)) { return; }
+            const bookToAdd = books.find(b => b.id === bookId);
+            if (bookToAdd) {
+                cart.push(bookToAdd);
+                localStorage.setItem('bookCart', JSON.stringify(cart));
+                updateCartCounter();
+                updateProductPageButton(bookId);
+            }
+        }
+
+        function updateProductPageButton(bookId) {
+            const cartButton = document.getElementById('add-to-cart-button');
+            if (cartButton && parseInt(cartButton.dataset.bookId) === bookId) {
+                cartButton.innerHTML = '<i class="fas fa-check mr-2"></i>In Cart';
+                cartButton.disabled = true;
+                cartButton.className = 'w-full py-3 px-6 font-bold rounded-lg transition duration-300 bg-green-700 text-white cursor-not-allowed';
+            }
+        }
+
+        // --- DATA SOURCE ---
+// ===================================================================
+// == PASTE THIS ENTIRE NEW ARRAY OVER YOUR OLD `const books`       ==
+// ==          IN YOUR PRODUCT.HTML FILE                          ==
+// ===================================================================
+const books = [
+    // --- Academic & Textbooks ---
+    {
+        id: 1, title: "Concepts of Physics (Vol. 1 & 2)", author: "H.C. Verma", price: 350, condition: "Good", status: "Available", category: "science",
+        description: "The quintessential physics textbook for +2 and engineering entrance preparation. Known for its clear concepts and challenging problems.",
+        images: [
+            "https://5.imimg.com/data5/ANDROID/Default/2021/5/TB/KF/FI/64081808/1621056740586-jpg-1000x1000.jpg",
+            "https://5.imimg.com/data5/ANDROID/Default/2021/5/ER/XX/HS/64081808/product-1000x1000.jpg",
+            "https://5.imimg.com/data5/ANDROID/Default/2021/5/HB/GB/VN/64081808/product-1000x1000.jpg"
+        ]
+    },
+    {
+        id: 2, title: "A Textbook of Mathematics Grade 12", author: "Dr. R.S. Aggarwal", price: 450, condition: "Fine", status: "Available", category: "science",
+        description: "A comprehensive mathematics textbook for students in their final year of high school, covering calculus, algebra, and vectors.",
+        images: [
+             "https://m.media-amazon.com/images/I/71AKOip5I4L._SY425_.jpg",
+            "https://m.media-amazon.com/images/I/71mWH86sDeL._SY425_.jpg",
+            "https://m.media-amazon.com/images/I/71xUSzBSH+L._SY425_.jpg"
+        ]
+    },
+    {
+        id: 3, title: "Business Studies Grade 11", author: "NEB Curriculum", price: 190, condition: "Good", status: "Available", category: "management",
+        description: "Official textbook for Grade 11 Business Studies as per the curriculum of the National Examinations Board (NEB) of Nepal.",
+        images: [
+            "https://cdn03.hamrobazaar.com/User/Posts/2023/07/30/88bec570-4bfc-b352-cdad-f45316aa2f26.webp?x-image-process=image/resize,m_lfit,h_500,w_500",
+            "https://cdn03.hamrobazaar.com/User/Posts/2023/07/30/aded369e-c698-cd9d-a607-5cf7396e7f76.webp?x-image-process=image/resize,m_lfit,h_500,w_500"
+        ]
+    },
+    {
+        id: 4, title: "Higher Engineering Mathematics", author: "B.S. Grewal", price: 450, condition: "Fine", status: "Available", category: "engineering",
+        description: "The definitive guide for undergraduate engineering students, covering all essential mathematical topics required for various engineering disciplines.",
+        images: [
+            "https://5.imimg.com/data5/SELLER/Default/2022/10/XR/HJ/VT/59907886/whatsapp-image-2022-10-03-at-13-32-36-1000x1000.jpeg",
+            "https://5.imimg.com/data5/SELLER/Default/2022/10/RP/BP/OX/59907886/whatsapp-image-2022-10-03-at-13-32-56-1000x1000.jpeg"
+        ]
+    },
+    {
+        id: 5, title: "Organic Chemistry", author: "Morrison & Boyd", price: 450, condition: "As New", status: "Available", category: "science",
+        description: "A classic and highly respected textbook for organic chemistry, known for its detailed mechanisms and logical approach to the subject.",
+        images: [
+            "https://m.media-amazon.com/images/I/61rYrfXdLKL._SL1000_.jpg"
+        ]
+    },
+    {
+        id: 6, title: "BD Chaurasia's Human Anatomy", author: "B.D. Chaurasia", price: 600, condition: "As New", status: "Available", category: "medical",
+        description: "A cornerstone for medical students, this set provides a detailed and well-illustrated guide to human anatomy, region by region.",
+        images: [
+            "https://www.clankart.com/user-uploads/advert/BD_chaurasia039s_human_anatomy_book_1_2_3_4_volume1729744165677.jpg"
+        ]
+    },
+    {
+        id: 7, title: "Fundamentals of Management", author: "Robbins & Coulter", price: 300, condition: "Good", status: "Sold", category: "management",
+        description: "An essential guide to the core concepts of management, covering planning, organizing, leading, and controlling in a modern context.",
+        images: [
+            "https://m.media-amazon.com/images/I/61zpoYxV56L._SY385_.jpg",
+            "https://m.media-amazon.com/images/I/81jCpPFWEiL._SY385_.jpg"
+        ]
+    },
+    // --- Fiction & Literature ---
+    {
+        id: 8, title: "To Kill a Mockingbird", author: "Harper Lee", price: 250, condition: "Good", status: "Available", category: "literature",
+        description: "A timeless classic of American literature, this Pulitzer Prize-winning novel explores profound themes of racial injustice, moral growth, and the loss of innocence.",
+        images: [
+            "https://m.media-amazon.com/images/I/81a4kCNuH+L._AC_UF1000,1000_QL80_.jpg",
+            "https://cdn.britannica.com/21/182021-050-666DB6B1/book-cover-To-Kill-a-Mockingbird-many-1961.jpg"
+        ]
+    },
+    {
+        id: 9, title: "The Alchemist", author: "Paulo Coelho", price: 150, condition: "Fine", status: "Available", category: "literature",
+        description: "An enchanting fable about following your dream, this story has inspired millions worldwide to listen to their hearts and pursue their destinies.",
+        images: [
+            "https://pictures.abebooks.com/isbn/9780062315007-us.jpg"
+        ]
+    },
+    {
+        id: 10, title: "1984", author: "George Orwell", price: 230, condition: "Good", status: "Sold", category: "literature",
+        description: "George Orwell's dystopian masterpiece, a chilling vision of a totalitarian future where critical thought is suppressed and truth is manipulated.",
+        images: [
+            "https://m.media-amazon.com/images/I/61NAx5pd6XL._SY522_.jpg",
+            "https://m.media-amazon.com/images/I/51rIWdudtnL._SY522_.jpg",
+            "https://m.media-amazon.com/images/I/81Wu8NC+bfL._SY522_.jpg"
+        ]
+    },
+    {
+        id: 11, title: "Karnali Blues", author: "Buddhisagar", price: 220, condition: "Fine", status: "Available", category: "literature",
+        description: "A celebrated Nepali novel that beautifully captures the story of a father and son against the backdrop of life in the Karnali region.",
+        images: [
+            "https://scontent.fktm17-1.fna.fbcdn.net/v/t39.30808-6/480430367_2895576530622907_2400580510972694014_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=oRBht6KcFEYQ7kNvwGreyGj&_nc_oc=Adkq1DMLtnCs0whvdEg4yl23_pqtk7mqmjLe1TwGxyc_hVakAaT7JaXbk3SwFHsmxmc&_nc_zt=23&_nc_ht=scontent.fktm17-1.fna&_nc_gid=xYMwHgfTJRk85ff9XETeFQ&oh=00_AfRIQu-j-KlzH-Qx1SraJE844c07sF-j2zvunXDOlIv4eQ&oe=6894DE46"
+            ,"https://choicemandu.com/image/cache/catalog/products/New%20International%20Book/karnali-blues-1000x1000.jpg"
+        ]
+    },
+    // --- Self-Help ---
+    {
+        id: 12, title: "Atomic Habits", author: "James Clear", price: 150, condition: "As New", status: "Available", category: "self-help",
+        description: "A practical guide on how to build good habits and break bad ones, offering a framework for improving every day.",
+        images: [
+            "https://m.media-amazon.com/images/I/81YkqyaFVEL._AC_UF1000,1000_QL80_.jpg"
+        ]
+    },
+    {
+        id: 13, title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", price: 60, condition: "Good", status: "Available", category: "self-help",
+        description: "A counterintuitive approach to living a good life, arguing that improving our lives hinges not on turning lemons into lemonade, but on learning to stomach lemons better.",
+        images: [
+            "https://m.media-amazon.com/images/I/71t4GuxLCuL._AC_UF1000,1000_QL80_.jpg"
+        ]
+    },
+    {
+        id: 14, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", price: 70, condition: "Fine", status: "Available", category: "self-help",
+        description: "The classic personal finance book that challenges the way we think about money and investing, told through the lens of two fathers with different perspectives.",
+        images: [
+            "https://m.media-amazon.com/images/I/81BE7eeKzAL._AC_UF1000,1000_QL80_.jpg"
+        ]
+    },
+    {
+        id: 15, title: "How to Win Friends and Influence People", author: "Dale Carnegie", price: 150, condition: "Good", status: "Sold", category: "self-help",
+        description: "A timeless bestseller packed with rock-solid advice that has carried thousands of now famous people up the ladder of success in their business and personal lives.",
+        images: [
+            "https://media.licdn.com/dms/image/v2/D5622AQEWtpohLkmREQ/feedshare-shrink_800/feedshare-shrink_800/0/1731950191498?e=1756944000&v=beta&t=varBIsxonRgVwppUIUVHxgo9_QPBlXyiRFvfTKM4jJE",
+            "https://images.squarespace-cdn.com/content/v1/5d8fc40ed3f19b71ebb703a6/36f9f079-4dec-4fc1-a853-63e553e72d97/How+to+Win+Friends+and+Influence+People+by+Dale+Carnegie.JPEG?format=750w"
+        ]
+    }
+];
+
+        // --- PAGE-SPECIFIC LOGIC FOR PRODUCT.HTML ---
+        function initializeProductPage() {
+            const productContent = document.getElementById('product-content');
+            if (!productContent) return;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookId = parseInt(urlParams.get('id'));
+            const book = books.find(b => b.id === bookId);
+
+            if (book) {
+                document.title = `${book.title} | BookRecycle Nepal`;
+                document.getElementById('product-title').textContent = book.title;
+                document.getElementById('product-author').textContent = `by ${book.author}`;
+                document.getElementById('product-price').textContent = `Rs. ${book.price}`;
+                document.getElementById('product-condition').textContent = book.condition;
+                document.getElementById('product-description').textContent = book.description;
+                
+                const statusEl = document.getElementById('product-status');
+                statusEl.textContent = book.status;
+                statusEl.className = 'px-3 py-1 rounded-full text-sm ' + (book.status === 'Available' 
+                    ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300' 
+                    : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300');
+
+                const mainImage = document.getElementById('main-product-image');
+                const thumbnailGallery = document.getElementById('thumbnail-gallery');
+                mainImage.src = book.images[0];
+                thumbnailGallery.innerHTML = '';
+                
+                book.images.forEach((imgSrc, index) => {
+                    const thumb = document.createElement('img');
+                    thumb.src = imgSrc;
+                    thumb.alt = `${book.title} thumbnail ${index + 1}`;
+                    thumb.className = 'thumbnail w-20 h-20 object-cover rounded-md';
+                    if (index === 0) thumb.classList.add('active');
+                    
+                    thumb.addEventListener('click', () => {
+                        mainImage.src = imgSrc;
+                        document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                        thumb.classList.add('active');
+                    });
+                    thumbnailGallery.appendChild(thumb);
+                });
+
+                const cartButton = document.getElementById('add-to-cart-button');
+                const cart = getCart();
+                const isInCart = cart.some(item => item.id === book.id);
+                cartButton.dataset.bookId = book.id;
+                
+                if (isInCart) {
+                    updateProductPageButton(book.id);
+                } else if (book.status !== 'Available') {
+                    cartButton.textContent = 'Not Available';
+                    cartButton.disabled = true;
+                    cartButton.className = 'w-full py-3 px-6 font-bold rounded-lg transition duration-300 bg-gray-400 text-white cursor-not-allowed';
+                } else {
+                    cartButton.innerHTML = '<i class="fas fa-shopping-cart mr-2"></i>Add to Cart';
+                    cartButton.disabled = false;
+                    cartButton.className = 'w-full py-3 px-6 font-bold rounded-lg transition duration-300 bg-amber-400 hover:bg-amber-500 text-emerald-900';
+                    cartButton.addEventListener('click', () => addToCart(book.id));
+                }
+
+            } else {
+                productContent.style.display = 'none';
+                document.getElementById('product-not-found').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
